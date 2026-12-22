@@ -1,6 +1,6 @@
 {
-  "versionCode": 17,
-  "versionName": "0.11.0",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.0/SweepCloud-0.11.0.apk",
-  "notes": "Cada parte de la app con su color, copia en la nube por carpeta o con nombre, carpetas vacías, restos de apps desinstaladas y vaciar la papelera de Drive y de Outlook."
+  "versionCode": 18,
+  "versionName": "0.11.1",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.1/SweepCloud-0.11.1.apk",
+  "notes": "La pestaña de WhatsApp muestra sola cuánto pesa la copia de seguridad guardada en Google, con cuentas que cierran, y el celular avisa cuando hay una versión nueva."
 }
