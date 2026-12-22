@@ -1,6 +1,6 @@
 {
-  "versionCode": 19,
-  "versionName": "0.11.2",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.2/SweepCloud-0.11.2.apk",
-  "notes": "El peso de la copia de WhatsApp sale solo de tu cuenta de Google, con cuentas que cierran. Y el aviso de versión nueva aparece al abrir la app, sin esperar al día siguiente."
+  "versionCode": 20,
+  "versionName": "0.11.3",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.3/SweepCloud-0.11.3.apk",
+  "notes": "Nuevo: guardar las fotos, los videos y los archivos de WhatsApp en OneDrive, en Google Drive o en la computadora, con un asistente paso a paso. Nada se borra sin avisos y sin tu confirmación."
 }
