@@ -1,6 +1,6 @@
 {
-  "versionCode": 25,
-  "versionName": "0.11.8",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.8/SweepCloud-0.11.8.apk",
-  "notes": "La copia de WhatsApp a la computadora ahora se hace sola: por wifi o con el cable USB, eligiendo la carpeta."
+  "versionCode": 26,
+  "versionName": "0.11.9",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.9/SweepCloud-0.11.9.apk",
+  "notes": "La copia a la computadora ahora se explica de a un paso, con dibujos: qué abrir, dónde hacer clic y qué escribir."
 }
