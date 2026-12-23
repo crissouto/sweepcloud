@@ -1,6 +1,6 @@
 {
-  "versionCode": 22,
-  "versionName": "0.11.5",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.5/SweepCloud-0.11.5.apk",
-  "notes": "La copia a la nube sube más rápido: tres archivos a la vez en lugar de uno."
+  "versionCode": 23,
+  "versionName": "0.11.6",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.6/SweepCloud-0.11.6.apk",
+  "notes": "Aviso al instante cuando hay una versión nueva, aunque la app esté cerrada."
 }
