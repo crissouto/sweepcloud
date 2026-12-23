@@ -40,13 +40,14 @@ button:disabled{opacity:.5;cursor:default}
 
 <div id="noSirve" hidden>
   <p data-t="noSirve"></p>
-  <a id="zip" class="boton principal" href="#" data-t="zip"></a>
+  <a id="zip" class="boton principal" href="#" data-t="volver"></a>
 </div>
 
 <div id="noLlega" hidden>
-  <div class="aviso" data-t="noLlega"></div>
-  <button id="reintentar" class="boton otro" data-t="reintentar"></button>
-  <a id="zip2" class="boton otro" href="#" data-t="zip"></a>
+  <div class="aviso" id="bloqueado" hidden data-t="bloqueado"></div>
+  <div class="aviso" id="noLlegaTexto" data-t="noLlega"></div>
+  <button id="reintentar" class="boton principal" data-t="reintentar"></button>
+  <a id="zip2" class="boton otro" href="#" data-t="volver"></a>
 </div>
 
 <div id="elegir" hidden>
@@ -82,8 +83,9 @@ button:disabled{opacity:.5;cursor:default}
       buscando: 'Buscando tu celular…',
       permiso: 'Si el navegador pregunta si esta página puede conectarse a dispositivos de tu red, tocá «Permitir»: es para llegar a tu celular.',
       sinDatos: 'Esta página se abre desde la app SweepCloud: en el celular, entrá a WhatsApp › Guardar una copia › En tu computadora.',
-      noSirve: 'Este navegador no deja elegir una carpeta. Podés bajar todo en un archivo ZIP, o abrir esta misma dirección con Chrome o Edge.',
-      zip: 'Bajar todo en un archivo ZIP',
+      noSirve: 'Este navegador no deja elegir una carpeta. Volvé a la página anterior y bajá todo en un archivo ZIP, o usá Chrome o Edge.',
+      volver: 'Volver y bajar un archivo ZIP',
+      bloqueado: 'El navegador tiene bloqueado, para esta página, el acceso a los dispositivos de tu red. Tocá el ícono que está a la izquierda de la dirección, permití «Acceso a la red local» y probá de nuevo.',
       noLlega: 'No se pudo llegar al celular. Fijate que SweepCloud siga abierto en la pantalla de la copia, que la computadora esté en la misma red y que hayas tocado «Permitir» si el navegador lo preguntó.',
       reintentar: 'Probar de nuevo',
       elegir: 'Elegí dónde guardarlo. Adentro se crea una carpeta con todo ordenado, igual que en el celular.',
@@ -107,8 +109,9 @@ button:disabled{opacity:.5;cursor:default}
       buscando: 'Looking for your phone…',
       permiso: 'If the browser asks whether this page can connect to devices on your network, tap “Allow”: it\'s how it reaches your phone.',
       sinDatos: 'This page is opened from the SweepCloud app: on your phone, go to WhatsApp › Save a copy › On your computer.',
-      noSirve: 'This browser can\'t choose a folder. You can download everything as a ZIP file, or open this same address with Chrome or Edge.',
-      zip: 'Download everything as a ZIP file',
+      noSirve: 'This browser can\'t choose a folder. Go back to the previous page and download everything as a ZIP file, or use Chrome or Edge.',
+      volver: 'Go back and download a ZIP file',
+      bloqueado: 'For this page, the browser has blocked access to devices on your network. Click the icon to the left of the address, allow “Local network access” and try again.',
       noLlega: 'Couldn\'t reach the phone. Make sure SweepCloud is still open on the copy screen, that the computer is on the same network, and that you tapped “Allow” if the browser asked.',
       reintentar: 'Try again',
       elegir: 'Choose where to save it. A folder is created inside with everything organised, just like on the phone.',
@@ -158,8 +161,8 @@ button:disabled{opacity:.5;cursor:default}
   var llave = /^[0-9a-f]{32}$/.test(datos.k || '') ? datos.k : '';
   if (!privada || !llave) { solo('sinDatos'); return; }
   var base = 'http://' + host + '/k/' + llave + '/';
-  document.getElementById('zip').href = base + 'todo.zip';
-  document.getElementById('zip2').href = base + 'todo.zip';
+  document.getElementById('zip').href = 'http://' + host + '/';
+  document.getElementById('zip2').href = 'http://' + host + '/';
 
   function pedir(ruta, opciones) {
     var o = opciones || {};
@@ -181,7 +184,18 @@ button:disabled{opacity:.5;cursor:default}
       document.getElementById('total').textContent = t.total(l.archivos.length, bytes);
       if (!window.showDirectoryPicker) { solo('noSirve'); return; }
       solo('elegir');
-    }).catch(function () { solo('noLlega'); });
+    }).catch(function () {
+      solo('noLlega');
+      // Si el navegador tiene negado el permiso, se dice cómo darlo.
+      var consulta = navigator.permissions && navigator.permissions.query
+        ? navigator.permissions.query({ name: 'local-network-access' }).catch(function () { return null; })
+        : Promise.resolve(null);
+      consulta.then(function (p) {
+        var negado = !!p && p.state === 'denied';
+        ver('bloqueado', negado);
+        ver('noLlegaTexto', !negado);
+      });
+    });
   }
   document.getElementById('reintentar').addEventListener('click', buscar);
 
