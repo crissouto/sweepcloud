@@ -1,6 +1,6 @@
 {
-  "versionCode": 21,
-  "versionName": "0.11.4",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.4/SweepCloud-0.11.4.apk",
-  "notes": "El carrusel de fotos dice de dónde es cada una y deja cambiar el orden (por peso o por fecha). En «Fotos parecidas» se ve el peso y la fecha de todas."
+  "versionCode": 22,
+  "versionName": "0.11.5",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.5/SweepCloud-0.11.5.apk",
+  "notes": "La copia a la nube sube más rápido: tres archivos a la vez en lugar de uno."
 }
