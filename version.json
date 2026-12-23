@@ -1,6 +1,6 @@
 {
-  "versionCode": 24,
-  "versionName": "0.11.7",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.7/SweepCloud-0.11.7.apk",
-  "notes": "El espacio de Google y de OneDrive se actualiza solo, y la app dice lo que Google todavía no descontó de WhatsApp."
+  "versionCode": 25,
+  "versionName": "0.11.8",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.8/SweepCloud-0.11.8.apk",
+  "notes": "La copia de WhatsApp a la computadora ahora se hace sola: por wifi o con el cable USB, eligiendo la carpeta."
 }
