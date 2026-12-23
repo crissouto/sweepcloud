@@ -25,6 +25,8 @@ button:disabled{opacity:.5;cursor:default}
 .barra{height:16px;background:#dde9e2;border-radius:8px;overflow:hidden;margin:18px 0 10px}
 .barra div{height:100%;width:0;background:#128c4a;transition:width .3s}
 .numeros{font-size:20px;font-weight:600;margin:0 0 6px;color:#16241c}
+.pasos{font-size:19px;line-height:1.5;color:#16241c;padding-left:26px;margin:0 0 18px}
+.pasos li{margin-bottom:10px}
 .hecho{font-size:22px;font-weight:700;color:#128c4a;margin:0 0 10px}
 [hidden]{display:none!important}
 </style>
@@ -52,9 +54,13 @@ button:disabled{opacity:.5;cursor:default}
 
 <div id="elegir" hidden>
   <div class="caja"><p class="total" id="total"></p></div>
-  <p data-t="elegir"></p>
+  <ol class="pasos">
+    <li data-t="paso1"></li>
+    <li data-t="paso2"></li>
+    <li data-t="paso3"></li>
+  </ol>
   <button id="carpeta" class="boton principal" data-t="botonCarpeta"></button>
-  <p class="nota" data-t="notaCarpeta"></p>
+  <p class="nota" data-t="elegir"></p>
 </div>
 
 <div id="copiando" hidden>
@@ -88,9 +94,11 @@ button:disabled{opacity:.5;cursor:default}
       bloqueado: 'El navegador tiene bloqueado, para esta página, el acceso a los dispositivos de tu red. Tocá el ícono que está a la izquierda de la dirección, permití «Acceso a la red local» y probá de nuevo.',
       noLlega: 'No se pudo llegar al celular. Fijate que SweepCloud siga abierto en la pantalla de la copia, que la computadora esté en la misma red y que hayas tocado «Permitir» si el navegador lo preguntó.',
       reintentar: 'Probar de nuevo',
-      elegir: 'Elegí dónde guardarlo. Adentro se crea una carpeta con todo ordenado, igual que en el celular.',
+      paso1: 'Hacé clic en el botón verde «Elegir la carpeta».',
+      paso2: 'Se abre una ventana: hacé clic en «Documentos» y después en «Seleccionar carpeta».',
+      paso3: 'Si pregunta si puede guardar ahí, hacé clic en «Editar archivos».',
+      elegir: 'Adentro se crea una carpeta «Copia de WhatsApp» con todo ordenado, igual que en el celular.',
       botonCarpeta: 'Elegir la carpeta',
-      notaCarpeta: 'El navegador va a pedir permiso para guardar en esa carpeta: tocá «Editar archivos» o «Permitir».',
       copiando: 'Copiando. No cierres esta pestaña ni la app del celular.',
       pausa: 'Se cortó la conexión con el celular. Dejá SweepCloud abierto en esa pantalla: la copia sigue sola apenas vuelva.',
       finCelular: 'Ya podés volver al celular: ahí te va a preguntar si querés liberar ese lugar.',
@@ -114,9 +122,11 @@ button:disabled{opacity:.5;cursor:default}
       bloqueado: 'For this page, the browser has blocked access to devices on your network. Click the icon to the left of the address, allow “Local network access” and try again.',
       noLlega: 'Couldn\'t reach the phone. Make sure SweepCloud is still open on the copy screen, that the computer is on the same network, and that you tapped “Allow” if the browser asked.',
       reintentar: 'Try again',
-      elegir: 'Choose where to save it. A folder is created inside with everything organised, just like on the phone.',
+      paso1: 'Click the green “Choose the folder” button.',
+      paso2: 'A window opens: click “Documents” and then “Select folder”.',
+      paso3: 'If it asks whether it may save there, click “Edit files”.',
+      elegir: 'A “WhatsApp copy” folder is created inside with everything organised, just like on the phone.',
       botonCarpeta: 'Choose the folder',
-      notaCarpeta: 'The browser will ask for permission to save to that folder: tap “Edit files” or “Allow”.',
       copiando: 'Copying. Don\'t close this tab or the app on your phone.',
       pausa: 'The connection to the phone was lost. Keep SweepCloud open on that screen: the copy continues by itself as soon as it\'s back.',
       finCelular: 'You can go back to your phone now: it will ask whether you want to free up that space.',
