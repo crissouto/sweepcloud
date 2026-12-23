@@ -1,6 +1,6 @@
 {
-  "versionCode": 23,
-  "versionName": "0.11.6",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.6/SweepCloud-0.11.6.apk",
-  "notes": "Aviso al instante cuando hay una versión nueva, aunque la app esté cerrada."
+  "versionCode": 24,
+  "versionName": "0.11.7",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.7/SweepCloud-0.11.7.apk",
+  "notes": "El espacio de Google y de OneDrive se actualiza solo, y la app dice lo que Google todavía no descontó de WhatsApp."
 }
