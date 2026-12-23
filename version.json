@@ -1,6 +1,6 @@
 {
-  "versionCode": 20,
-  "versionName": "0.11.3",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.3/SweepCloud-0.11.3.apk",
-  "notes": "Nuevo: guardar las fotos, los videos y los archivos de WhatsApp en OneDrive, en Google Drive o en la computadora, con un asistente paso a paso. Nada se borra sin avisos y sin tu confirmación."
+  "versionCode": 21,
+  "versionName": "0.11.4",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.4/SweepCloud-0.11.4.apk",
+  "notes": "El carrusel de fotos dice de dónde es cada una y deja cambiar el orden (por peso o por fecha). En «Fotos parecidas» se ve el peso y la fecha de todas."
 }
