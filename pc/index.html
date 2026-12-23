@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>SweepCloud · Copiar a la computadora</title>
+<link rel="icon" href="../icono.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f4f8f5;color:#16241c}
+main{max-width:640px;margin:0 auto;padding:48px 24px 64px}
+.marca{font-weight:700;color:#128c4a;letter-spacing:.02em;margin-bottom:28px}
+h1{font-size:30px;line-height:1.2;margin:0 0 12px}
+p{font-size:18px;line-height:1.5;margin:0 0 16px;color:#3c4a42}
+.caja{background:#fff;border:1px solid #d5e2da;border-radius:18px;padding:24px;margin:24px 0}
+.total{font-size:20px;font-weight:600;color:#16241c;margin:0}
+button.boton,a.boton{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-size:19px;font-weight:600;border-radius:14px;padding:18px 20px;margin:14px 0;cursor:pointer;border:2px solid #128c4a}
+.principal{background:#128c4a;color:#fff}
+.otro{background:#fff;color:#128c4a}
+button:disabled{opacity:.5;cursor:default}
+.nota{font-size:15px;color:#5a6a61}
+.aviso{background:#fff7e6;border:1px solid #f0d9a8;border-radius:14px;padding:16px 18px;font-size:16px;color:#5c4300;margin:18px 0}
+.barra{height:16px;background:#dde9e2;border-radius:8px;overflow:hidden;margin:18px 0 10px}
+.barra div{height:100%;width:0;background:#128c4a;transition:width .3s}
+.numeros{font-size:20px;font-weight:600;margin:0 0 6px;color:#16241c}
+.hecho{font-size:22px;font-weight:700;color:#128c4a;margin:0 0 10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="marca">SweepCloud</div>
+<h1 data-t="titulo"></h1>
+
+<div id="buscando"><p data-t="buscando"></p><div class="aviso" data-t="permiso"></div></div>
+
+<div id="sinDatos" hidden><p data-t="sinDatos"></p></div>
+
+<div id="noSirve" hidden>
+  <p data-t="noSirve"></p>
+  <a id="zip" class="boton principal" href="#" data-t="zip"></a>
+</div>
+
+<div id="noLlega" hidden>
+  <div class="aviso" data-t="noLlega"></div>
+  <button id="reintentar" class="boton otro" data-t="reintentar"></button>
+  <a id="zip2" class="boton otro" href="#" data-t="zip"></a>
+</div>
+
+<div id="elegir" hidden>
+  <div class="caja"><p class="total" id="total"></p></div>
+  <p data-t="elegir"></p>
+  <button id="carpeta" class="boton principal" data-t="botonCarpeta"></button>
+  <p class="nota" data-t="notaCarpeta"></p>
+</div>
+
+<div id="copiando" hidden>
+  <p data-t="copiando"></p>
+  <div class="barra"><div id="avance"></div></div>
+  <p class="numeros" id="numeros"></p>
+  <p class="nota" id="detalle"></p>
+  <div class="aviso" id="pausa" hidden data-t="pausa"></div>
+</div>
+
+<div id="fin" hidden>
+  <p class="hecho" id="finTitulo"></p>
+  <p id="finDonde"></p>
+  <div class="aviso" id="finFaltan" hidden></div>
+  <p data-t="finCelular"></p>
+</div>
+
+<p class="nota" data-t="privado"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var T = {
+    es: {
+      titulo: 'Copiar WhatsApp a esta computadora',
+      buscando: 'Buscando tu celular…',
+      permiso: 'Si el navegador pregunta si esta página puede conectarse a dispositivos de tu red, tocá «Permitir»: es para llegar a tu celular.',
+      sinDatos: 'Esta página se abre desde la app SweepCloud: en el celular, entrá a WhatsApp › Guardar una copia › En tu computadora.',
+      noSirve: 'Este navegador no deja elegir una carpeta. Podés bajar todo en un archivo ZIP, o abrir esta misma dirección con Chrome o Edge.',
+      zip: 'Bajar todo en un archivo ZIP',
+      noLlega: 'No se pudo llegar al celular. Fijate que SweepCloud siga abierto en la pantalla de la copia, que la computadora esté en la misma red y que hayas tocado «Permitir» si el navegador lo preguntó.',
+      reintentar: 'Probar de nuevo',
+      elegir: 'Elegí dónde guardarlo. Adentro se crea una carpeta con todo ordenado, igual que en el celular.',
+      botonCarpeta: 'Elegir la carpeta',
+      notaCarpeta: 'El navegador va a pedir permiso para guardar en esa carpeta: tocá «Editar archivos» o «Permitir».',
+      copiando: 'Copiando. No cierres esta pestaña ni la app del celular.',
+      pausa: 'Se cortó la conexión con el celular. Dejá SweepCloud abierto en esa pantalla: la copia sigue sola apenas vuelva.',
+      finCelular: 'Ya podés volver al celular: ahí te va a preguntar si querés liberar ese lugar.',
+      privado: 'Los archivos van directo del celular a esta computadora, por tu red. No pasan por internet y esta página no guarda nada.',
+      archivos: function (n) { return n === 1 ? '1 archivo' : fmt(n) + ' archivos'; },
+      total: function (n, b) { return T.es.archivos(n) + ' · ' + peso(b); },
+      numeros: function (a, b) { return peso(a) + ' de ' + peso(b); },
+      detalle: function (n, de, v, falta) { return fmt(n) + ' de ' + fmt(de) + ' archivos' + (v ? ' · ' + peso(v) + ' por segundo' : '') + (falta ? ' · faltan unos ' + falta : ''); },
+      minutos: function (m) { return m <= 1 ? '1 minuto' : m + ' minutos'; },
+      finTitulo: function (n) { return 'Listo: ' + T.es.archivos(n) + ' en tu computadora'; },
+      finDonde: function (c, d) { return 'Quedaron en la carpeta «' + d + '», dentro de «' + c + '». Se comprobó el tamaño de cada uno.'; },
+      finFaltan: function (n) { return (n === 1 ? '1 archivo no se pudo copiar' : fmt(n) + ' archivos no se pudieron copiar') + '. En el celular no se van a ofrecer para borrar. Fijate que haya lugar en el disco; si repetís la copia desde la app en la misma carpeta, solo se copia lo que falta.'; }
+    },
+    en: {
+      titulo: 'Copy WhatsApp to this computer',
+      buscando: 'Looking for your phone…',
+      permiso: 'If the browser asks whether this page can connect to devices on your network, tap “Allow”: it\'s how it reaches your phone.',
+      sinDatos: 'This page is opened from the SweepCloud app: on your phone, go to WhatsApp › Save a copy › On your computer.',
+      noSirve: 'This browser can\'t choose a folder. You can download everything as a ZIP file, or open this same address with Chrome or Edge.',
+      zip: 'Download everything as a ZIP file',
+      noLlega: 'Couldn\'t reach the phone. Make sure SweepCloud is still open on the copy screen, that the computer is on the same network, and that you tapped “Allow” if the browser asked.',
+      reintentar: 'Try again',
+      elegir: 'Choose where to save it. A folder is created inside with everything organised, just like on the phone.',
+      botonCarpeta: 'Choose the folder',
+      notaCarpeta: 'The browser will ask for permission to save to that folder: tap “Edit files” or “Allow”.',
+      copiando: 'Copying. Don\'t close this tab or the app on your phone.',
+      pausa: 'The connection to the phone was lost. Keep SweepCloud open on that screen: the copy continues by itself as soon as it\'s back.',
+      finCelular: 'You can go back to your phone now: it will ask whether you want to free up that space.',
+      privado: 'Files go straight from the phone to this computer, over your network. They don\'t go through the internet and this page stores nothing.',
+      archivos: function (n) { return n === 1 ? '1 file' : fmt(n) + ' files'; },
+      total: function (n, b) { return T.en.archivos(n) + ' · ' + peso(b); },
+      numeros: function (a, b) { return peso(a) + ' of ' + peso(b); },
+      detalle: function (n, de, v, falta) { return fmt(n) + ' of ' + fmt(de) + ' files' + (v ? ' · ' + peso(v) + ' per second' : '') + (falta ? ' · about ' + falta + ' left' : ''); },
+      minutos: function (m) { return m <= 1 ? '1 minute' : m + ' minutes'; },
+      finTitulo: function (n) { return 'Done: ' + T.en.archivos(n) + ' on your computer'; },
+      finDonde: function (c, d) { return 'They\'re in the “' + d + '” folder, inside “' + c + '”. Each file\'s size was checked.'; },
+      finFaltan: function (n) { return (n === 1 ? '1 file couldn\'t be copied' : fmt(n) + ' files couldn\'t be copied') + '. The phone won\'t offer to delete them. Check there\'s room on the disk; if you repeat the copy from the app to the same folder, only what\'s missing is copied.'; }
+    }
+  };
+
+  // Lo que mandó el celular va después del «#»: esa parte no viaja a ningún servidor.
+  var datos = {};
+  location.hash.replace(/^#/, '').split('&').forEach(function (p) {
+    var i = p.indexOf('=');
+    if (i > 0) datos[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1));
+  });
+  var idioma = datos.l === 'en' ? 'en' : 'es';
+  var t = T[idioma];
+  document.documentElement.lang = idioma;
+  function fmt(n) { return n.toLocaleString(idioma === 'en' ? 'en-US' : 'es-AR'); }
+  function peso(b) {
+    var mb = 1024 * 1024, loc = idioma === 'en' ? 'en-US' : 'es-AR';
+    if (b >= mb * 1024) return (b / (mb * 1024)).toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' GB';
+    return Math.round(b / mb).toLocaleString(loc) + ' MB';
+  }
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t[e.getAttribute('data-t')]; });
+  function ver(id, si) { document.getElementById(id).hidden = !si; }
+  function solo(id) {
+    ['buscando', 'sinDatos', 'noSirve', 'noLlega', 'elegir', 'copiando', 'fin'].forEach(function (x) { ver(x, x === id); });
+  }
+
+  // Solo se habla con un celular de la red de la casa: una dirección privada, nunca un sitio de internet.
+  var host = datos.h || '';
+  var hm = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3}):(\d{2,5})$/);
+  var privada = !!hm && [1, 2, 3, 4].every(function (i) { return +hm[i] <= 255; }) && +hm[5] <= 65535 &&
+    (+hm[1] === 10 || (+hm[1] === 192 && +hm[2] === 168) || (+hm[1] === 172 && +hm[2] >= 16 && +hm[2] <= 31));
+  var llave = /^[0-9a-f]{32}$/.test(datos.k || '') ? datos.k : '';
+  if (!privada || !llave) { solo('sinDatos'); return; }
+  var base = 'http://' + host + '/k/' + llave + '/';
+  document.getElementById('zip').href = base + 'todo.zip';
+  document.getElementById('zip2').href = base + 'todo.zip';
+
+  function pedir(ruta, opciones) {
+    var o = opciones || {};
+    o.cache = 'no-store';
+    o.targetAddressSpace = 'local';
+    return fetch(base + ruta, o);
+  }
+  function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  var lista = null;
+  function buscar() {
+    solo('buscando');
+    pedir('lista.json').then(function (r) {
+      if (!r.ok) throw new Error('estado ' + r.status);
+      return r.json();
+    }).then(function (l) {
+      lista = l;
+      var bytes = l.archivos.reduce(function (s, a) { return s + a.t; }, 0);
+      document.getElementById('total').textContent = t.total(l.archivos.length, bytes);
+      if (!window.showDirectoryPicker) { solo('noSirve'); return; }
+      solo('elegir');
+    }).catch(function () { solo('noLlega'); });
+  }
+  document.getElementById('reintentar').addEventListener('click', buscar);
+
+  // «WhatsApp Images/Sent/IMG.jpg» → la carpeta (se crea si falta) y el nombre.
+  var carpetas = {};
+  function carpetaDe(raiz, partes) {
+    var clave = partes.join('/');
+    if (!carpetas[clave]) {
+      carpetas[clave] = partes.reduce(function (p, nombre) {
+        return p.then(function (d) { return d.getDirectoryHandle(nombre, { create: true }); });
+      }, Promise.resolve(raiz));
+    }
+    return carpetas[clave];
+  }
+
+  document.getElementById('carpeta').addEventListener('click', function () {
+    var boton = this;
+    boton.disabled = true;
+    window.showDirectoryPicker({ id: 'sweepcloud', mode: 'readwrite', startIn: 'documents' }).then(function (elegida) {
+      return elegida.getDirectoryHandle(lista.carpeta, { create: true }).then(function (raiz) { return copiar(elegida.name, raiz); });
+    }).catch(function () { boton.disabled = false; });
+  });
+
+  function copiar(nombreElegida, raiz) {
+    solo('copiando');
+    carpetas = {};
+    var archivos = lista.archivos;
+    var total = archivos.reduce(function (s, a) { return s + a.t; }, 0);
+    var hechos = 0, bytes = 0, bien = [], sigue = 0, enCurso = {}, discoFalla = 0;
+    var marcas = [];
+
+    function pintar() {
+      var ahora = bytes;
+      Object.keys(enCurso).forEach(function (k) { ahora += enCurso[k]; });
+      document.getElementById('avance').style.width = (total ? Math.min(100, ahora * 100 / total) : 100) + '%';
+      document.getElementById('numeros').textContent = t.numeros(ahora, total);
+      var t0 = Date.now();
+      marcas.push([t0, ahora]);
+      while (marcas.length > 2 && t0 - marcas[0][0] > 8000) marcas.shift();
+      var v = 0, falta = '';
+      if (marcas.length > 1 && t0 > marcas[0][0]) v = (ahora - marcas[0][1]) * 1000 / (t0 - marcas[0][0]);
+      if (v > 50000 && ahora < total) falta = t.minutos(Math.ceil((total - ahora) / v / 60));
+      document.getElementById('detalle').textContent = t.detalle(hechos, archivos.length, v > 50000 ? v : 0, falta);
+    }
+
+    // Un archivo: si ya está en la carpeta con el mismo tamaño, no se baja de nuevo.
+    function uno(i) {
+      var a = archivos[i];
+      var partes = a.r.split('/');
+      var nombre = partes.pop();
+      return carpetaDe(raiz, partes).then(function (dir) {
+        return dir.getFileHandle(nombre, { create: true });
+      }).catch(function () { return null; }).then(function (fh) {
+        if (!fh) return false;
+        return fh.getFile().then(function (ya) {
+          if (ya.size === a.t && a.t > 0) return true;
+          return pedir('a/' + i).then(function (r) {
+            if (r.status === 410 || r.status === 404) return false;
+            if (!r.ok || !r.body) throw new Error('estado ' + r.status);
+            return fh.createWritable().then(function (w) {
+              var lector = r.body.getReader();
+              function paso() {
+                return lector.read().then(function (x) {
+                  if (x.done) return w.close();
+                  enCurso[i] = (enCurso[i] || 0) + x.value.byteLength;
+                  return w.write(x.value).then(paso);
+                });
+              }
+              return paso().catch(function (e) {
+                return w.abort().catch(function () {}).then(function () { throw e; });
+              });
+            }).then(function () {
+              return fh.getFile();
+            }).then(function (f) { return f.size === a.t; });
+          });
+        });
+      });
+    }
+
+    function conReintentos(i) {
+      var intento = 0;
+      function probar() {
+        enCurso[i] = 0;
+        return uno(i).catch(function (e) {
+          intento++;
+          enCurso[i] = 0;
+          if (e instanceof DOMException && e.name !== 'NetworkError' && e.name !== 'AbortError') {
+            discoFalla++;
+            return false;
+          }
+          // El celular no contesta (se bloqueó, se alejó del wifi): se espera y se sigue sola.
+          if (intento >= 40) return false;
+          ver('pausa', intento >= 2);
+          return esperar(Math.min(8000, 1000 * intento)).then(probar);
+        });
+      }
+      return probar().then(function (ok) {
+        delete enCurso[i];
+        if (ok) { bien.push(i); discoFalla = 0; ver('pausa', false); }
+        hechos++;
+        bytes += archivos[i].t;
+        pintar();
+      });
+    }
+
+    function carril() {
+      // Muchas fallas seguidas al guardar (disco lleno, carpeta que ya no deja escribir): no tiene sentido seguir.
+      if (sigue >= archivos.length || discoFalla >= 12) return Promise.resolve();
+      return conReintentos(sigue++).then(carril);
+    }
+
+    var reloj = setInterval(pintar, 1000);
+    pintar();
+    return Promise.all([carril(), carril(), carril(), carril()]).then(function () {
+      clearInterval(reloj);
+      bien.sort(function (x, y) { return x - y; });
+      // «0-120,122-3213»: los que quedaron bien, para que el celular sepa cuáles puede ofrecer borrar.
+      var tramos = [], desde = null, antes = null;
+      bien.forEach(function (n) {
+        if (desde === null) { desde = antes = n; return; }
+        if (n === antes + 1) { antes = n; return; }
+        tramos.push(desde === antes ? '' + desde : desde + '-' + antes);
+        desde = antes = n;
+      });
+      if (desde !== null) tramos.push(desde === antes ? '' + desde : desde + '-' + antes);
+      function avisar(veces) {
+        return pedir('listo', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: tramos.join(',') }).catch(function () {
+          return veces > 0 ? esperar(2000).then(function () { return avisar(veces - 1); }) : null;
+        });
+      }
+      return avisar(15).then(function () {
+        document.getElementById('finTitulo').textContent = t.finTitulo(bien.length);
+        document.getElementById('finDonde').textContent = t.finDonde(nombreElegida, lista.carpeta);
+        var faltan = archivos.length - bien.length;
+        document.getElementById('finFaltan').textContent = faltan ? t.finFaltan(faltan) : '';
+        solo('fin');
+        ver('finFaltan', faltan > 0);
+      });
+    });
+  }
+
+  buscar();
+})();
+</script>
+</body>
+</html>
