@@ -1,6 +1,6 @@
 {
-  "versionCode": 26,
-  "versionName": "0.11.9",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.9/SweepCloud-0.11.9.apk",
-  "notes": "La copia a la computadora ahora se explica de a un paso, con dibujos: qué abrir, dónde hacer clic y qué escribir."
+  "versionCode": 27,
+  "versionName": "0.11.10",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.10/SweepCloud-0.11.10.apk",
+  "notes": "Nuevo: «Renovar la copia» de WhatsApp. Si borraste mucho y la copia de Google no baja, la app te guía paso a paso y comprueba cada uno."
 }
