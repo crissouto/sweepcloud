@@ -35,7 +35,8 @@ header.top { padding: 18px 0; border-bottom: 1px solid var(--borde); background:
 header.top .ancho { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 header.top img { width: 40px; height: 40px; border-radius: 10px; }
 header.top .marca { font-weight: 700; font-size: 20px; color: var(--texto); text-decoration: none; }
-header.top nav { margin-left: auto; display: flex; gap: 18px; font-size: 16px; }
+header.top nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 16px; }
+header.top nav a { white-space: nowrap; }
 
 .hero { text-align: center; padding: 56px 0 32px; }
 .hero img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
@@ -65,6 +66,23 @@ ul { padding-left: 22px; }
   text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 999px; margin-top: 8px;
 }
 
+.boton.grande { font-size: 20px; padding: 16px 34px; margin-top: 26px; box-shadow: 0 6px 18px rgba(0, 0, 0, .14); }
+.chico { font-size: 16px; color: var(--suave); margin: 12px 0 0; }
+.hero p.chico { font-size: 16px; }
+
+.descarga { display: grid; grid-template-columns: 1fr 230px; gap: 28px; align-items: start; margin: 22px 0 0; }
+.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0; }
+.pasos li { counter-increment: paso; position: relative; padding-left: 52px; margin: 0 0 18px; min-height: 36px; }
+.pasos li::before {
+  content: counter(paso); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--verde); color: var(--sobre-verde); font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.descarga .boton.grande { margin-top: 6px; }
+.qr { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 16px; text-align: center; }
+/* El código va siempre negro sobre blanco, también con el tema oscuro: si no, la cámara no lo lee. */
+.qr svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 10px; }
+.qr p { font-size: 15px; color: var(--suave); margin: 12px 0 0; }
+
 table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 17px; }
 th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
 th { color: var(--suave); font-weight: 600; font-size: 15px; }
@@ -76,6 +94,12 @@ hr { border: 0; border-top: 1px solid var(--borde); margin: 48px 0; }
 footer { border-top: 1px solid var(--borde); margin-top: 56px; padding: 24px 0 40px; color: var(--suave); font-size: 16px; }
 footer a { margin-right: 16px; }
 
+/* En el celular el código no hace falta: ya se está en el celular. */
+@media (max-width: 700px) {
+  .descarga { grid-template-columns: 1fr; }
+  .qr { display: none; }
+  .boton.grande { display: block; text-align: center; }
+}
 @media (max-width: 520px) {
   body { font-size: 17px; }
   .hero h1 { font-size: 32px; }
