@@ -1,6 +1,6 @@
 {
-  "versionCode": 30,
-  "versionName": "0.11.13",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.13/SweepCloud-0.11.13.apk",
-  "notes": "Nuevo: una pestaña por lugar (Inicio, Celular, WhatsApp, Google y Microsoft). Todo lo del teléfono, con Optimizar y la copia de fotos y videos, está en la pestaña Celular."
+  "versionCode": 31,
+  "versionName": "0.11.14",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.14/SweepCloud-0.11.14.apk",
+  "notes": "Nuevo: Gmail, Outlook y OneDrive se analizan enteros, la app recuerda lo que ya analizó y el análisis sigue aunque cambies de pantalla o de app. Además es más rápida y «Optimizar» tiene su botón arriba en Celular."
 }
