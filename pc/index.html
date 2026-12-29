@@ -180,6 +180,7 @@ button:disabled{opacity:.5;cursor:default}
   var regional = { es: 'es-AR', en: 'en-US', pt: 'pt-BR' }[idioma];
   var t = T[idioma];
   document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : idioma;
+  if (idioma !== 'es') document.title = 'SweepCloud · ' + t.titulo;
   function fmt(n) { return n.toLocaleString(regional); }
   function peso(b) {
     var mb = 1024 * 1024, loc = regional;
