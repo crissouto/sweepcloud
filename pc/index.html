@@ -8,26 +8,27 @@
 <title>SweepCloud · Copiar a la computadora</title>
 <link rel="icon" href="../icono.png">
 <style>
+:root{--c:#128c4a}
 *{box-sizing:border-box}
 body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#f4f8f5;color:#16241c}
 main{max-width:640px;margin:0 auto;padding:48px 24px 64px}
-.marca{font-weight:700;color:#128c4a;letter-spacing:.02em;margin-bottom:28px}
+.marca{font-weight:700;color:var(--c);letter-spacing:.02em;margin-bottom:28px}
 h1{font-size:30px;line-height:1.2;margin:0 0 12px}
 p{font-size:18px;line-height:1.5;margin:0 0 16px;color:#3c4a42}
 .caja{background:#fff;border:1px solid #d5e2da;border-radius:18px;padding:24px;margin:24px 0}
 .total{font-size:20px;font-weight:600;color:#16241c;margin:0}
-button.boton,a.boton{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-size:19px;font-weight:600;border-radius:14px;padding:18px 20px;margin:14px 0;cursor:pointer;border:2px solid #128c4a}
-.principal{background:#128c4a;color:#fff}
-.otro{background:#fff;color:#128c4a}
+button.boton,a.boton{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-size:19px;font-weight:600;border-radius:14px;padding:18px 20px;margin:14px 0;cursor:pointer;border:2px solid var(--c)}
+.principal{background:var(--c);color:#fff}
+.otro{background:#fff;color:var(--c)}
 button:disabled{opacity:.5;cursor:default}
 .nota{font-size:15px;color:#5a6a61}
 .aviso{background:#fff7e6;border:1px solid #f0d9a8;border-radius:14px;padding:16px 18px;font-size:16px;color:#5c4300;margin:18px 0}
 .barra{height:16px;background:#dde9e2;border-radius:8px;overflow:hidden;margin:18px 0 10px}
-.barra div{height:100%;width:0;background:#128c4a;transition:width .3s}
+.barra div{height:100%;width:0;background:var(--c);transition:width .3s}
 .numeros{font-size:20px;font-weight:600;margin:0 0 6px;color:#16241c}
 .pasos{font-size:19px;line-height:1.5;color:#16241c;padding-left:26px;margin:0 0 18px}
 .pasos li{margin-bottom:10px}
-.hecho{font-size:22px;font-weight:700;color:#128c4a;margin:0 0 10px}
+.hecho{font-size:22px;font-weight:700;color:var(--c);margin:0 0 10px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -86,18 +87,22 @@ button:disabled{opacity:.5;cursor:default}
   var T = {
     es: {
       titulo: 'Copiar WhatsApp a esta computadora',
+      tituloCel: 'Copiar las fotos y videos del celular a esta computadora',
       buscando: 'Buscando tu celular…',
       permiso: 'Si el navegador pregunta si esta página puede conectarse a dispositivos de tu red, tocá «Permitir»: es para llegar a tu celular.',
       sinDatos: 'Esta página se abre desde la app SweepCloud: en el celular, entrá a WhatsApp › Guardar una copia › En tu computadora.',
+      sinDatosCel: 'Esta página se abre desde la app SweepCloud: en el celular, entrá a Inicio › Guardar fotos y videos del celular › En tu computadora.',
       noSirve: 'Este navegador no deja elegir una carpeta. Volvé a la página anterior y bajá todo en un archivo ZIP, o usá Chrome o Edge.',
       volver: 'Volver y bajar un archivo ZIP',
       bloqueado: 'El navegador tiene bloqueado, para esta página, el acceso a los dispositivos de tu red. Tocá el ícono que está a la izquierda de la dirección, permití «Acceso a la red local» y probá de nuevo.',
       noLlega: 'No se pudo llegar al celular. Fijate que SweepCloud siga abierto en la pantalla de la copia, que la computadora esté en la misma red y que hayas tocado «Permitir» si el navegador lo preguntó.',
       reintentar: 'Probar de nuevo',
       paso1: 'Hacé clic en el botón verde «Elegir la carpeta».',
+      paso1Cel: 'Hacé clic en el botón violeta «Elegir la carpeta».',
       paso2: 'Se abre una ventana: hacé clic en «Documentos» y después en «Seleccionar carpeta».',
       paso3: 'Si pregunta si puede guardar ahí, hacé clic en «Editar archivos».',
       elegir: 'Adentro se crea una carpeta «Copia de WhatsApp» con todo ordenado, igual que en el celular.',
+      elegirCel: 'Adentro se crea una carpeta «Copia del celular» con todo ordenado, igual que en el celular.',
       botonCarpeta: 'Elegir la carpeta',
       copiando: 'Copiando. No cierres esta pestaña ni la app del celular.',
       pausa: 'Se cortó la conexión con el celular. Dejá SweepCloud abierto en esa pantalla: la copia sigue sola apenas vuelva.',
@@ -114,18 +119,22 @@ button:disabled{opacity:.5;cursor:default}
     },
     en: {
       titulo: 'Copy WhatsApp to this computer',
+      tituloCel: 'Copy your phone\'s photos and videos to this computer',
       buscando: 'Looking for your phone…',
       permiso: 'If the browser asks whether this page can connect to devices on your network, tap “Allow”: it\'s how it reaches your phone.',
       sinDatos: 'This page is opened from the SweepCloud app: on your phone, go to WhatsApp › Save a copy › On your computer.',
+      sinDatosCel: 'This page is opened from the SweepCloud app: on your phone, go to Home › Save your phone\'s photos and videos › On your computer.',
       noSirve: 'This browser can\'t choose a folder. Go back to the previous page and download everything as a ZIP file, or use Chrome or Edge.',
       volver: 'Go back and download a ZIP file',
       bloqueado: 'For this page, the browser has blocked access to devices on your network. Click the icon to the left of the address, allow “Local network access” and try again.',
       noLlega: 'Couldn\'t reach the phone. Make sure SweepCloud is still open on the copy screen, that the computer is on the same network, and that you tapped “Allow” if the browser asked.',
       reintentar: 'Try again',
       paso1: 'Click the green “Choose the folder” button.',
+      paso1Cel: 'Click the purple “Choose the folder” button.',
       paso2: 'A window opens: click “Documents” and then “Select folder”.',
       paso3: 'If it asks whether it may save there, click “Edit files”.',
       elegir: 'A “WhatsApp copy” folder is created inside with everything organised, just like on the phone.',
+      elegirCel: 'A “Phone copy” folder is created inside with everything organised, just like on the phone.',
       botonCarpeta: 'Choose the folder',
       copiando: 'Copying. Don\'t close this tab or the app on your phone.',
       pausa: 'The connection to the phone was lost. Keep SweepCloud open on that screen: the copy continues by itself as soon as it\'s back.',
@@ -142,18 +151,22 @@ button:disabled{opacity:.5;cursor:default}
     },
     pt: {
       titulo: 'Copiar o WhatsApp para este computador',
+      tituloCel: 'Copiar as fotos e os vídeos do celular para este computador',
       buscando: 'Procurando o seu celular…',
       permiso: 'Se o navegador perguntar se esta página pode se conectar a dispositivos da sua rede, toque em «Permitir»: é para chegar ao seu celular.',
       sinDatos: 'Esta página é aberta pelo app SweepCloud: no celular, entre em WhatsApp › Salvar uma cópia › No seu computador.',
+      sinDatosCel: 'Esta página é aberta pelo app SweepCloud: no celular, entre em Início › Salvar fotos e vídeos do celular › No seu computador.',
       noSirve: 'Este navegador não permite escolher uma pasta. Volte à página anterior e baixe tudo em um arquivo ZIP, ou use o Chrome ou o Edge.',
       volver: 'Voltar e baixar um arquivo ZIP',
       bloqueado: 'O navegador bloqueou, para esta página, o acesso aos dispositivos da sua rede. Toque no ícone à esquerda do endereço, permita «Acesso à rede local» e tente de novo.',
       noLlega: 'Não foi possível chegar ao celular. Confira se o SweepCloud continua aberto na tela da cópia, se o computador está na mesma rede e se você tocou em «Permitir» quando o navegador perguntou.',
       reintentar: 'Tentar de novo',
       paso1: 'Clique no botão verde «Escolher a pasta».',
+      paso1Cel: 'Clique no botão roxo «Escolher a pasta».',
       paso2: 'Abre uma janela: clique em «Documentos» e depois em «Selecionar pasta».',
       paso3: 'Se perguntar se pode salvar ali, clique em «Editar arquivos».',
       elegir: 'Dentro é criada uma pasta «Cópia do WhatsApp» com tudo organizado, igual ao celular.',
+      elegirCel: 'Dentro é criada uma pasta «Cópia do celular» com tudo organizado, igual ao celular.',
       botonCarpeta: 'Escolher a pasta',
       copiando: 'Copiando. Não feche esta aba nem o app do celular.',
       pausa: 'A conexão com o celular caiu. Deixe o SweepCloud aberto nessa tela: a cópia continua sozinha assim que voltar.',
@@ -179,6 +192,14 @@ button:disabled{opacity:.5;cursor:default}
   var idioma = datos.l === 'en' ? 'en' : datos.l === 'pt' ? 'pt' : 'es';
   var regional = { es: 'es-AR', en: 'en-US', pt: 'pt-BR' }[idioma];
   var t = T[idioma];
+  // «o=c»: la copia es de las fotos y videos del celular, no de WhatsApp. Va en el violeta del celular.
+  if (datos.o === 'c') {
+    t.titulo = t.tituloCel;
+    t.elegir = t.elegirCel;
+    t.paso1 = t.paso1Cel;
+    t.sinDatos = t.sinDatosCel;
+    document.documentElement.style.setProperty('--c', '#5b45c4');
+  }
   document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : idioma;
   if (idioma !== 'es') document.title = 'SweepCloud · ' + t.titulo;
   function fmt(n) { return n.toLocaleString(regional); }
