@@ -1,6 +1,6 @@
 {
-  "versionCode": 29,
-  "versionName": "0.11.12",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.12/SweepCloud-0.11.12.apk",
-  "notes": "Nuevo: guardá una copia de las fotos y videos del celular, en internet o en tu computadora (por wifi o con el cable). Está en Inicio."
+  "versionCode": 30,
+  "versionName": "0.11.13",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.13/SweepCloud-0.11.13.apk",
+  "notes": "Nuevo: una pestaña por lugar (Inicio, Celular, WhatsApp, Google y Microsoft). Todo lo del teléfono, con Optimizar y la copia de fotos y videos, está en la pestaña Celular."
 }
