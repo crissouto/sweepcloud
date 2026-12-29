@@ -139,6 +139,34 @@ button:disabled{opacity:.5;cursor:default}
       finTitulo: function (n) { return 'Done: ' + T.en.archivos(n) + ' on your computer'; },
       finDonde: function (c, d) { return 'They\'re in the “' + d + '” folder, inside “' + c + '”. Each file\'s size was checked.'; },
       finFaltan: function (n) { return (n === 1 ? '1 file couldn\'t be copied' : fmt(n) + ' files couldn\'t be copied') + '. The phone won\'t offer to delete them. Check there\'s room on the disk; if you repeat the copy from the app to the same folder, only what\'s missing is copied.'; }
+    },
+    pt: {
+      titulo: 'Copiar o WhatsApp para este computador',
+      buscando: 'Procurando o seu celular…',
+      permiso: 'Se o navegador perguntar se esta página pode se conectar a dispositivos da sua rede, toque em «Permitir»: é para chegar ao seu celular.',
+      sinDatos: 'Esta página é aberta pelo app SweepCloud: no celular, entre em WhatsApp › Salvar uma cópia › No seu computador.',
+      noSirve: 'Este navegador não permite escolher uma pasta. Volte à página anterior e baixe tudo em um arquivo ZIP, ou use o Chrome ou o Edge.',
+      volver: 'Voltar e baixar um arquivo ZIP',
+      bloqueado: 'O navegador bloqueou, para esta página, o acesso aos dispositivos da sua rede. Toque no ícone à esquerda do endereço, permita «Acesso à rede local» e tente de novo.',
+      noLlega: 'Não foi possível chegar ao celular. Confira se o SweepCloud continua aberto na tela da cópia, se o computador está na mesma rede e se você tocou em «Permitir» quando o navegador perguntou.',
+      reintentar: 'Tentar de novo',
+      paso1: 'Clique no botão verde «Escolher a pasta».',
+      paso2: 'Abre uma janela: clique em «Documentos» e depois em «Selecionar pasta».',
+      paso3: 'Se perguntar se pode salvar ali, clique em «Editar arquivos».',
+      elegir: 'Dentro é criada uma pasta «Cópia do WhatsApp» com tudo organizado, igual ao celular.',
+      botonCarpeta: 'Escolher a pasta',
+      copiando: 'Copiando. Não feche esta aba nem o app do celular.',
+      pausa: 'A conexão com o celular caiu. Deixe o SweepCloud aberto nessa tela: a cópia continua sozinha assim que voltar.',
+      finCelular: 'Já pode voltar ao celular: lá ele vai perguntar se você quer liberar esse espaço.',
+      privado: 'Os arquivos vão direto do celular para este computador, pela sua rede. Não passam pela internet e esta página não guarda nada.',
+      archivos: function (n) { return n === 1 ? '1 arquivo' : fmt(n) + ' arquivos'; },
+      total: function (n, b) { return T.pt.archivos(n) + ' · ' + peso(b); },
+      numeros: function (a, b) { return peso(a) + ' de ' + peso(b); },
+      detalle: function (n, de, v, falta) { return fmt(n) + ' de ' + fmt(de) + ' arquivos' + (v ? ' · ' + peso(v) + ' por segundo' : '') + (falta ? ' · faltam cerca de ' + falta : ''); },
+      minutos: function (m) { return m <= 1 ? '1 minuto' : m + ' minutos'; },
+      finTitulo: function (n) { return 'Pronto: ' + T.pt.archivos(n) + ' no seu computador'; },
+      finDonde: function (c, d) { return 'Ficaram na pasta «' + d + '», dentro de «' + c + '». O tamanho de cada um foi conferido.'; },
+      finFaltan: function (n) { return (n === 1 ? '1 arquivo não pôde ser copiado' : fmt(n) + ' arquivos não puderam ser copiados') + '. No celular eles não vão ser oferecidos para apagar. Confira se há espaço no disco; se você repetir a cópia pelo app na mesma pasta, só é copiado o que falta.'; }
     }
   };
 
@@ -148,12 +176,13 @@ button:disabled{opacity:.5;cursor:default}
     var i = p.indexOf('=');
     if (i > 0) datos[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1));
   });
-  var idioma = datos.l === 'en' ? 'en' : 'es';
+  var idioma = datos.l === 'en' ? 'en' : datos.l === 'pt' ? 'pt' : 'es';
+  var regional = { es: 'es-AR', en: 'en-US', pt: 'pt-BR' }[idioma];
   var t = T[idioma];
-  document.documentElement.lang = idioma;
-  function fmt(n) { return n.toLocaleString(idioma === 'en' ? 'en-US' : 'es-AR'); }
+  document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : idioma;
+  function fmt(n) { return n.toLocaleString(regional); }
   function peso(b) {
-    var mb = 1024 * 1024, loc = idioma === 'en' ? 'en-US' : 'es-AR';
+    var mb = 1024 * 1024, loc = regional;
     if (b >= mb * 1024) return (b / (mb * 1024)).toLocaleString(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' GB';
     return Math.round(b / mb).toLocaleString(loc) + ' MB';
   }
