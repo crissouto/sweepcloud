@@ -1,6 +1,6 @@
 {
-  "versionCode": 27,
-  "versionName": "0.11.10",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.10/SweepCloud-0.11.10.apk",
-  "notes": "Nuevo: «Renovar la copia» de WhatsApp. Si borraste mucho y la copia de Google no baja, la app te guía paso a paso y comprueba cada uno."
+  "versionCode": 28,
+  "versionName": "0.11.11",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.11/SweepCloud-0.11.11.apk",
+  "notes": "Nuevo: la app también en portugués. Con la banderita de arriba elegís español, inglés o portugués."
 }
