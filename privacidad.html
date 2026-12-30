@@ -33,7 +33,7 @@
     <p><strong>En pocas palabras:</strong></p>
     <ul>
       <li>SweepCloud funciona en tu celular y no tiene servidores propios.</li>
-      <li>Tus archivos y correos no se envían a nadie: ni al autor de la app ni a terceros.</li>
+      <li>Tus archivos y correos no se envían a nadie: ni al autor de la app ni a terceros. Solo salen del celular si vos pedís una copia, y van a tu propia computadora o a tu propia cuenta de Google o de Microsoft.</li>
       <li>La app no borra nada por su cuenta. Manda a la papelera lo que vos elegís, y solo vacía una papelera si se lo pedís y lo confirmás.</li>
       <li>No hay publicidad, ni seguimiento, ni venta de datos.</li>
     </ul>
@@ -46,16 +46,20 @@
 
   <h3>En tu celular</h3>
   <ul>
-    <li><strong>Tus archivos</strong> (fotos, videos, documentos, descargas y lo recibido por WhatsApp): la app mira nombre, tamaño, fecha y contenido para encontrar repetidos, fotos parecidas o movidas y archivos pesados.</li>
-    <li><strong>Tus apps instaladas</strong>, si activás esa función: cuánto ocupa cada una y cuándo la usaste por última vez, para sugerirte cuáles desinstalar.</li>
+    <li><strong>Tus archivos</strong> (fotos, videos, documentos, descargas y lo recibido por WhatsApp): la app mira nombre, tamaño, fecha y contenido para encontrar repetidos, fotos parecidas o movidas y archivos pesados. Si elegís achicar un video o una foto, la copia más liviana se crea en el mismo teléfono.</li>
+    <li><strong>Tus apps instaladas</strong>, si activás esa función: cuánto ocupa cada una y cuándo la usaste por última vez, para sugerirte cuáles desinstalar y mostrarte cuáles crecieron. Para comparar, la app anota en el teléfono cuánto ocupaba cada una.</li>
+    <li><strong>El estado del celular</strong>: lo que informa Android sobre el almacenamiento, la batería (carga, estado y temperatura), hace cuánto está prendido sin reiniciarse, la versión de Android y la fecha de su última actualización de seguridad. Se usa solo para mostrártelo en «Estado del celular».</li>
   </ul>
   <p>Todo ese análisis se hace dentro del teléfono y no sale de él.</p>
 
   <h3>Copia a tu computadora</h3>
-  <p>Si elegís copiar lo de WhatsApp a tu computadora, los archivos viajan directo del celular a esa computadora por tu propia red (el wifi de tu casa o el cable USB), y solo después de que aceptes esa computadora en el celular. No pasan por internet ni por ningún servidor de SweepCloud. La página que deja elegir la carpeta (crissouto.github.io/sweepcloud/pc) no recibe tus archivos ni la dirección de tu celular en tu red, y no guarda nada.</p>
+  <p>Si elegís copiar a tu computadora lo de WhatsApp o las fotos y videos del celular, los archivos viajan directo del celular a esa computadora por tu propia red (el wifi de tu casa o el cable USB), y solo después de que aceptes esa computadora en el celular. No pasan por internet ni por ningún servidor de SweepCloud. La página que deja elegir la carpeta (crissouto.github.io/sweepcloud/pc) no recibe tus archivos ni la dirección de tu celular en tu red, y no guarda nada.</p>
+
+  <h3>Copia en tu nube</h3>
+  <p>Si elegís guardar una copia en internet, la app sube los archivos que vos elegiste (de WhatsApp o del celular) a una carpeta llamada «SweepCloud» dentro de tu propio Google Drive o de tu propio OneDrive. Viajan directo del celular a tu cuenta por una conexión cifrada, sin pasar por ningún servidor de SweepCloud. La copia queda en tu cuenta y la app no la comparte con nadie.</p>
 
   <h3>Aviso de versión nueva</h3>
-  <p>Para avisarte al instante cuando hay una versión nueva, la app usa el servicio de avisos de Google (Firebase Cloud Messaging), que asigna un identificador a cada instalación. No se usa para publicidad ni se relaciona con tus archivos.</p>
+  <p>Para avisarte al instante cuando hay una versión nueva, la app usa el servicio de avisos de Google (Firebase Cloud Messaging), que asigna un identificador a cada instalación. No se usa para publicidad ni se relaciona con tus archivos. Además, cada vez que se abre y cada hora, la app lee un archivo público de la página de SweepCloud (crissouto.github.io) para saber cuál es la última versión. Esa consulta no incluye ningún dato tuyo ni de tus archivos; como en cualquier visita a una página web, el servicio que la aloja (GitHub) ve desde qué dirección de internet se hace.</p>
 
   <h3>Aviso de poco espacio</h3>
   <p>Si dejás prendido este aviso, una vez por día la app mira cuánto espacio queda en el celular y en las cuentas de Google y de Microsoft que hayas conectado, para avisarte cuando están por llenarse. Solo consulta ese número: no mira tus archivos ni tus correos, y el dato no sale del celular. Se apaga desde el Inicio de la app.</p>
@@ -66,8 +70,8 @@
       <tr><th>Servicio</th><th>Qué lee</th><th>Qué puede hacer</th></tr>
       <tr>
         <td><strong>Google Drive</strong></td>
-        <td>La dirección de tu cuenta, cuánto espacio usás, y de cada archivo: nombre, tipo, tamaño, fecha, miniatura, enlace y un código de verificación que sirve para detectar repetidos.</td>
-        <td>Mandar a la papelera de Drive los archivos que vos elijas, y sacarlos de la papelera si tocás «Deshacer». Vaciar la papelera de Drive, solo si se lo pedís y lo confirmás.</td>
+        <td>La dirección de tu cuenta, cuánto espacio usás, y de cada archivo: nombre, tipo, tamaño, fecha, carpeta, miniatura, enlace y un código de verificación que sirve para detectar repetidos.</td>
+        <td>Mandar a la papelera de Drive los archivos que vos elijas, y sacarlos de la papelera si tocás «Deshacer». Vaciar la papelera de Drive, solo si se lo pedís y lo confirmás. Subir a la carpeta «SweepCloud» de tu Drive la copia que vos pidas. Mostrarte un video tuyo cuando tocás para verlo.</td>
       </tr>
       <tr>
         <td><strong>Gmail</strong></td>
@@ -76,10 +80,10 @@
       </tr>
     </table>
   </div>
-  <p>La app <strong>no lee el texto de tus correos</strong>, no descarga el contenido de tus archivos de Drive y no envía correos. Lo único que se borra para siempre es una papelera cuando vos pedís vaciarla y lo confirmás: la de Drive se puede vaciar desde la app; la de Gmail se vacía desde Gmail.</p>
+  <p>La app <strong>no lee el texto de tus correos</strong> y no envía correos. Tampoco descarga tus archivos de Drive al teléfono: para mostrártelos usa la miniatura que da Google, y un video se trae solo en el momento en que tocás para verlo. Lo único que se borra para siempre es una papelera cuando vos pedís vaciarla y lo confirmás: la de Drive se puede vaciar desde la app; la de Gmail se vacía desde Gmail.</p>
 
   <h3>En tu cuenta de Microsoft (solo si la conectás)</h3>
-  <p>Con OneDrive y Outlook pasa lo mismo: la app lee la lista de archivos o de correos con sus datos básicos (nombre o remitente, asunto, tamaño, fecha) y puede mandar a la papelera, o recuperar de ella, lo que vos elijas. Los elementos eliminados de Outlook se pueden vaciar desde la app, solo si se lo pedís y lo confirmás; la papelera de OneDrive se vacía desde OneDrive.</p>
+  <p>Con OneDrive y Outlook pasa lo mismo: la app lee la lista de archivos o de correos con sus datos básicos (nombre o remitente, asunto, tamaño, fecha, si el correo está leído o destacado y el enlace para dejar de recibir) y puede mandar a la papelera, o recuperar de ella, lo que vos elijas. Los elementos eliminados de Outlook se pueden vaciar desde la app, solo si se lo pedís y lo confirmás; la papelera de OneDrive se vacía desde OneDrive. También puede subir a la carpeta «SweepCloud» de tu OneDrive la copia que vos pidas, y mostrarte un video tuyo cuando tocás para verlo.</p>
 
   <h2>3. Dónde quedan tus datos</h2>
   <ul>
@@ -96,7 +100,7 @@
 
   <h2>6. Cómo quitar el acceso y borrar tus datos</h2>
   <ul>
-    <li><strong>Desde la app:</strong> en Nube o en Correo, tocá «Desconectar». La app olvida el permiso en el momento.</li>
+    <li><strong>Desde la app:</strong> en la pestaña Google o en la pestaña Microsoft, tocá «Desconectar». La app olvida el permiso en el momento y borra del teléfono lo que tenía guardado de esa cuenta. Las copias que hayas subido a tu nube quedan en tu cuenta hasta que las borres vos.</li>
     <li><strong>Desde Google:</strong> en <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a> podés quitarle el acceso a SweepCloud.</li>
     <li><strong>Desde Microsoft:</strong> en <a href="https://account.live.com/consent/Manage" rel="noopener">account.live.com/consent/Manage</a> podés hacer lo mismo.</li>
     <li><strong>Desinstalando la app</strong> se borra todo lo que guardó en su espacio privado. En el teléfono queda la carpeta <code>.LiberaEspacio</code>, con la papelera de la app y sus copias de respaldo, que podés borrar a mano.</li>
@@ -122,7 +126,7 @@
     <p><strong>In short:</strong></p>
     <ul>
       <li>SweepCloud runs on your phone and has no servers of its own.</li>
-      <li>Your files and emails are not sent to anyone: neither to the app's author nor to third parties.</li>
+      <li>Your files and emails are not sent to anyone: neither to the app's author nor to third parties. They only leave the phone if you ask for a copy, and they go to your own computer or to your own Google or Microsoft account.</li>
       <li>The app never deletes anything on its own. It moves to the trash what you choose, and it only empties a trash if you ask it to and confirm.</li>
       <li>No ads, no tracking, no sale of data.</li>
     </ul>
@@ -135,16 +139,20 @@
 
   <h3>On your phone</h3>
   <ul>
-    <li><strong>Your files</strong> (photos, videos, documents, downloads and WhatsApp media): the app looks at name, size, date and content to find duplicates, similar or blurry photos, and large files.</li>
-    <li><strong>Your installed apps</strong>, if you turn that feature on: how much space each one takes and when you last used it, to suggest which ones to uninstall.</li>
+    <li><strong>Your files</strong> (photos, videos, documents, downloads and WhatsApp media): the app looks at name, size, date and content to find duplicates, similar or blurry photos, and large files. If you choose to shrink a video or a photo, the lighter copy is created on the phone itself.</li>
+    <li><strong>Your installed apps</strong>, if you turn that feature on: how much space each one takes and when you last used it, to suggest which ones to uninstall and to show you which ones grew. To compare, the app records on the phone how much space each one took.</li>
+    <li><strong>Your phone's status</strong>: what Android reports about storage, the battery (charge, health and temperature), how long the phone has been on without a restart, the Android version and the date of its last security update. It is only used to show it to you under “Phone status”.</li>
   </ul>
   <p>All of this analysis happens on the device and never leaves it.</p>
 
   <h3>Copy to your computer</h3>
-  <p>If you choose to copy your WhatsApp files to your computer, the files travel straight from the phone to that computer over your own network (your home Wi‑Fi or the USB cable), and only after you accept that computer on the phone. They do not go through the internet or any SweepCloud server. The page that lets you choose the folder (crissouto.github.io/sweepcloud/pc) does not receive your files or your phone's address on your network, and stores nothing.</p>
+  <p>If you choose to copy your WhatsApp files or your phone's photos and videos to your computer, the files travel straight from the phone to that computer over your own network (your home Wi‑Fi or the USB cable), and only after you accept that computer on the phone. They do not go through the internet or any SweepCloud server. The page that lets you choose the folder (crissouto.github.io/sweepcloud/pc) does not receive your files or your phone's address on your network, and stores nothing.</p>
+
+  <h3>Copy to your cloud</h3>
+  <p>If you choose to save a copy online, the app uploads the files you chose (from WhatsApp or from the phone) to a folder named “SweepCloud” inside your own Google Drive or your own OneDrive. They travel straight from the phone to your account over an encrypted connection, without going through any SweepCloud server. The copy stays in your account and the app does not share it with anyone.</p>
 
   <h3>New version notice</h3>
-  <p>To let you know right away when a new version is available, the app uses Google's notification service (Firebase Cloud Messaging), which assigns an identifier to each installation. It is not used for advertising and is not linked to your files.</p>
+  <p>To let you know right away when a new version is available, the app uses Google's notification service (Firebase Cloud Messaging), which assigns an identifier to each installation. It is not used for advertising and is not linked to your files. In addition, every time it opens and once an hour, the app reads a public file on the SweepCloud page (crissouto.github.io) to find out the latest version. That request does not include any data about you or your files; as with any visit to a web page, the service hosting it (GitHub) sees the internet address the request comes from.</p>
 
   <h3>Low-space alert</h3>
   <p>If you leave this alert on, once a day the app checks how much space is left on the phone and in the Google and Microsoft accounts you have connected, to warn you when they are about to fill up. It only reads that number: it does not look at your files or emails, and the figure never leaves the phone. You can turn it off from the app's Home tab.</p>
@@ -155,8 +163,8 @@
       <tr><th>Service</th><th>What it reads</th><th>What it can do</th></tr>
       <tr>
         <td><strong>Google Drive</strong></td>
-        <td>Your account address, how much storage you use, and for each file: name, type, size, date, thumbnail, link and a checksum used to detect duplicates.</td>
-        <td>Move the files you choose to the Drive trash, and take them back out if you tap “Undo”. Empty the Drive trash, only if you ask it to and confirm.</td>
+        <td>Your account address, how much storage you use, and for each file: name, type, size, date, folder, thumbnail, link and a checksum used to detect duplicates.</td>
+        <td>Move the files you choose to the Drive trash, and take them back out if you tap “Undo”. Empty the Drive trash, only if you ask it to and confirm. Upload the copy you ask for to the “SweepCloud” folder in your Drive. Show you one of your videos when you tap to watch it.</td>
       </tr>
       <tr>
         <td><strong>Gmail</strong></td>
@@ -165,10 +173,10 @@
       </tr>
     </table>
   </div>
-  <p>The app <strong>does not read the body of your emails</strong>, does not download the contents of your Drive files and does not send email. The only thing deleted permanently is a trash when you ask to empty it and confirm: the Drive trash can be emptied from the app; the Gmail trash is emptied in Gmail.</p>
+  <p>The app <strong>does not read the body of your emails</strong> and does not send email. It does not download your Drive files to the phone either: to show them it uses the thumbnail Google provides, and a video is fetched only at the moment you tap to watch it. The only thing deleted permanently is a trash when you ask to empty it and confirm: the Drive trash can be emptied from the app; the Gmail trash is emptied in Gmail.</p>
 
   <h3>In your Microsoft account (only if you connect it)</h3>
-  <p>OneDrive and Outlook work the same way: the app reads the list of files or messages with their basic details (name or sender, subject, size, date) and can move to the trash, or restore from it, what you choose. Outlook's Deleted Items can be emptied from the app, only if you ask it to and confirm; the OneDrive recycle bin is emptied in OneDrive.</p>
+  <p>OneDrive and Outlook work the same way: the app reads the list of files or messages with their basic details (name or sender, subject, size, date, whether the message is read or flagged, and the unsubscribe link) and can move to the trash, or restore from it, what you choose. Outlook's Deleted Items can be emptied from the app, only if you ask it to and confirm; the OneDrive recycle bin is emptied in OneDrive. It can also upload the copy you ask for to the “SweepCloud” folder in your OneDrive, and show you one of your videos when you tap to watch it.</p>
 
   <h2>3. Where your data is kept</h2>
   <ul>
@@ -185,7 +193,7 @@
 
   <h2>6. How to revoke access and delete your data</h2>
   <ul>
-    <li><strong>In the app:</strong> under Cloud or Mail, tap “Disconnect”. The app forgets the permission immediately.</li>
+    <li><strong>In the app:</strong> on the Google tab or the Microsoft tab, tap “Disconnect”. The app forgets the permission immediately and deletes from the phone what it had stored about that account. The copies you uploaded to your cloud stay in your account until you delete them yourself.</li>
     <li><strong>From Google:</strong> at <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a> you can remove SweepCloud's access.</li>
     <li><strong>From Microsoft:</strong> at <a href="https://account.live.com/consent/Manage" rel="noopener">account.live.com/consent/Manage</a> you can do the same.</li>
     <li><strong>Uninstalling the app</strong> deletes everything it stored in its private storage. The <code>.LiberaEspacio</code> folder stays on the phone, with the app's trash and its backup copies; you can delete it by hand.</li>
@@ -211,7 +219,7 @@
     <p><strong>Em poucas palavras:</strong></p>
     <ul>
       <li>O SweepCloud funciona no seu celular e não tem servidores próprios.</li>
-      <li>Seus arquivos e e-mails não são enviados a ninguém: nem ao autor do app nem a terceiros.</li>
+      <li>Seus arquivos e e-mails não são enviados a ninguém: nem ao autor do app nem a terceiros. Só saem do celular se você pedir uma cópia, e vão para o seu próprio computador ou para a sua própria conta do Google ou da Microsoft.</li>
       <li>O app não apaga nada por conta própria. Manda para a lixeira o que você escolhe, e só esvazia uma lixeira se você pedir e confirmar.</li>
       <li>Não há publicidade, nem rastreamento, nem venda de dados.</li>
     </ul>
@@ -224,16 +232,20 @@
 
   <h3>No seu celular</h3>
   <ul>
-    <li><strong>Seus arquivos</strong> (fotos, vídeos, documentos, downloads e o que você recebeu pelo WhatsApp): o app olha nome, tamanho, data e conteúdo para encontrar repetidos, fotos parecidas ou tremidas e arquivos pesados.</li>
-    <li><strong>Seus apps instalados</strong>, se você ativar essa função: quanto cada um ocupa e quando você o usou pela última vez, para sugerir quais desinstalar.</li>
+    <li><strong>Seus arquivos</strong> (fotos, vídeos, documentos, downloads e o que você recebeu pelo WhatsApp): o app olha nome, tamanho, data e conteúdo para encontrar repetidos, fotos parecidas ou tremidas e arquivos pesados. Se você escolher reduzir um vídeo ou uma foto, a cópia mais leve é criada no próprio telefone.</li>
+    <li><strong>Seus apps instalados</strong>, se você ativar essa função: quanto cada um ocupa e quando você o usou pela última vez, para sugerir quais desinstalar e mostrar quais cresceram. Para comparar, o app anota no telefone quanto cada um ocupava.</li>
+    <li><strong>O estado do celular</strong>: o que o Android informa sobre o armazenamento, a bateria (carga, estado e temperatura), há quanto tempo está ligado sem reiniciar, a versão do Android e a data da última atualização de segurança. É usado só para mostrar isso a você em «Estado do celular».</li>
   </ul>
   <p>Toda essa análise é feita dentro do telefone e não sai dele.</p>
 
   <h3>Cópia para o seu computador</h3>
-  <p>Se você escolher copiar o conteúdo do WhatsApp para o seu computador, os arquivos vão direto do celular para esse computador pela sua própria rede (o Wi‑Fi da sua casa ou o cabo USB), e só depois que você aceitar esse computador no celular. Não passam pela internet nem por nenhum servidor do SweepCloud. A página que permite escolher a pasta (crissouto.github.io/sweepcloud/pc) não recebe seus arquivos nem o endereço do seu celular na sua rede, e não guarda nada.</p>
+  <p>Se você escolher copiar para o seu computador o conteúdo do WhatsApp ou as fotos e vídeos do celular, os arquivos vão direto do celular para esse computador pela sua própria rede (o Wi‑Fi da sua casa ou o cabo USB), e só depois que você aceitar esse computador no celular. Não passam pela internet nem por nenhum servidor do SweepCloud. A página que permite escolher a pasta (crissouto.github.io/sweepcloud/pc) não recebe seus arquivos nem o endereço do seu celular na sua rede, e não guarda nada.</p>
+
+  <h3>Cópia na sua nuvem</h3>
+  <p>Se você escolher guardar uma cópia na internet, o app envia os arquivos que você escolheu (do WhatsApp ou do celular) para uma pasta chamada «SweepCloud» dentro do seu próprio Google Drive ou do seu próprio OneDrive. Eles vão direto do celular para a sua conta por uma conexão criptografada, sem passar por nenhum servidor do SweepCloud. A cópia fica na sua conta e o app não a compartilha com ninguém.</p>
 
   <h3>Aviso de versão nova</h3>
-  <p>Para avisar você na hora quando há uma versão nova, o app usa o serviço de avisos do Google (Firebase Cloud Messaging), que atribui um identificador a cada instalação. Ele não é usado para publicidade nem é relacionado aos seus arquivos.</p>
+  <p>Para avisar você na hora quando há uma versão nova, o app usa o serviço de avisos do Google (Firebase Cloud Messaging), que atribui um identificador a cada instalação. Ele não é usado para publicidade nem é relacionado aos seus arquivos. Além disso, cada vez que é aberto e a cada hora, o app lê um arquivo público da página do SweepCloud (crissouto.github.io) para saber qual é a última versão. Essa consulta não inclui nenhum dado seu nem dos seus arquivos; como em qualquer visita a uma página da web, o serviço que a hospeda (GitHub) vê de qual endereço de internet ela é feita.</p>
 
   <h3>Aviso de pouco espaço</h3>
   <p>Se você deixar este aviso ligado, uma vez por dia o app verifica quanto espaço resta no celular e nas contas do Google e da Microsoft que você conectou, para avisar quando estão prestes a encher. Ele só consulta esse número: não olha seus arquivos nem seus e-mails, e o dado não sai do celular. Dá para desligar no Início do app.</p>
@@ -244,8 +256,8 @@
       <tr><th>Serviço</th><th>O que lê</th><th>O que pode fazer</th></tr>
       <tr>
         <td><strong>Google Drive</strong></td>
-        <td>O endereço da sua conta, quanto espaço você usa e, de cada arquivo: nome, tipo, tamanho, data, miniatura, link e um código de verificação que serve para detectar repetidos.</td>
-        <td>Mandar para a lixeira do Drive os arquivos que você escolher, e tirá-los da lixeira se você tocar em «Desfazer». Esvaziar a lixeira do Drive, só se você pedir e confirmar.</td>
+        <td>O endereço da sua conta, quanto espaço você usa e, de cada arquivo: nome, tipo, tamanho, data, pasta, miniatura, link e um código de verificação que serve para detectar repetidos.</td>
+        <td>Mandar para a lixeira do Drive os arquivos que você escolher, e tirá-los da lixeira se você tocar em «Desfazer». Esvaziar a lixeira do Drive, só se você pedir e confirmar. Enviar para a pasta «SweepCloud» do seu Drive a cópia que você pedir. Mostrar um vídeo seu quando você toca para assistir.</td>
       </tr>
       <tr>
         <td><strong>Gmail</strong></td>
@@ -254,10 +266,10 @@
       </tr>
     </table>
   </div>
-  <p>O app <strong>não lê o texto dos seus e-mails</strong>, não baixa o conteúdo dos seus arquivos do Drive e não envia e-mails. A única coisa apagada para sempre é uma lixeira quando você pede para esvaziá-la e confirma: a do Drive pode ser esvaziada pelo app; a do Gmail é esvaziada pelo Gmail.</p>
+  <p>O app <strong>não lê o texto dos seus e-mails</strong> e não envia e-mails. Também não baixa os seus arquivos do Drive para o telefone: para mostrá-los usa a miniatura que o Google fornece, e um vídeo só é trazido no momento em que você toca para assistir. A única coisa apagada para sempre é uma lixeira quando você pede para esvaziá-la e confirma: a do Drive pode ser esvaziada pelo app; a do Gmail é esvaziada pelo Gmail.</p>
 
   <h3>Na sua conta da Microsoft (só se você a conectar)</h3>
-  <p>Com o OneDrive e o Outlook acontece o mesmo: o app lê a lista de arquivos ou de e-mails com seus dados básicos (nome ou remetente, assunto, tamanho, data) e pode mandar para a lixeira, ou recuperar dela, o que você escolher. Os itens excluídos do Outlook podem ser esvaziados pelo app, só se você pedir e confirmar; a lixeira do OneDrive é esvaziada pelo OneDrive.</p>
+  <p>Com o OneDrive e o Outlook acontece o mesmo: o app lê a lista de arquivos ou de e-mails com seus dados básicos (nome ou remetente, assunto, tamanho, data, se o e-mail está lido ou sinalizado e o link para cancelar a inscrição) e pode mandar para a lixeira, ou recuperar dela, o que você escolher. Os itens excluídos do Outlook podem ser esvaziados pelo app, só se você pedir e confirmar; a lixeira do OneDrive é esvaziada pelo OneDrive. Também pode enviar para a pasta «SweepCloud» do seu OneDrive a cópia que você pedir, e mostrar um vídeo seu quando você toca para assistir.</p>
 
   <h2>3. Onde ficam os seus dados</h2>
   <ul>
@@ -274,7 +286,7 @@
 
   <h2>6. Como retirar o acesso e apagar os seus dados</h2>
   <ul>
-    <li><strong>Pelo app:</strong> em Nuvem ou em E-mail, toque em «Desconectar». O app esquece a permissão na hora.</li>
+    <li><strong>Pelo app:</strong> na aba Google ou na aba Microsoft, toque em «Desconectar». O app esquece a permissão na hora e apaga do telefone o que tinha guardado dessa conta. As cópias que você enviou para a sua nuvem ficam na sua conta até que você mesmo as apague.</li>
     <li><strong>Pelo Google:</strong> em <a href="https://myaccount.google.com/connections" rel="noopener">myaccount.google.com/connections</a> você pode retirar o acesso do SweepCloud.</li>
     <li><strong>Pela Microsoft:</strong> em <a href="https://account.live.com/consent/Manage" rel="noopener">account.live.com/consent/Manage</a> você pode fazer o mesmo.</li>
     <li><strong>Ao desinstalar o app</strong>, tudo o que ele guardou no seu espaço privado é apagado. No telefone fica a pasta <code>.LiberaEspacio</code>, com a lixeira do app e suas cópias de segurança, que você pode apagar manualmente.</li>
