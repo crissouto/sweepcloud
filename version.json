@@ -1,6 +1,6 @@
 {
-  "versionCode": 34,
-  "versionName": "0.13.0",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.13.0/SweepCloud-0.13.0.apk",
-  "notes": "Nuevo: estado del celular con semáforo, mantenimiento del mes paso a paso, aviso de poco espacio, apps que más crecieron, vaciar todas las papeleras juntas y achicar capturas y fotos pesadas (opcional)."
+  "versionCode": 35,
+  "versionName": "0.13.1",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.13.1/SweepCloud-0.13.1.apk",
+  "notes": "Corregido: «Apps que más crecieron» ahora siempre abre, con todas las apps, cuánto ocupa cada una y cuánto creció."
 }
