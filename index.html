@@ -7,6 +7,13 @@
 <meta name="description" content="SweepCloud es una app para Android que te ayuda a hacer lugar en el celular, en WhatsApp, en Google Drive, OneDrive, Gmail y Outlook. Sugiere qué borrar y vos decidís.">
 <link rel="icon" href="icono.png">
 <link rel="stylesheet" href="estilo.css">
+<style>
+.idiomas { display: flex; gap: 6px; }
+.idiomas button { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--borde); border-radius: 999px; background: transparent; color: var(--suave); font: inherit; font-size: 14px; line-height: 1.2; cursor: pointer; }
+.idiomas button[aria-pressed="true"] { border-color: var(--verde); background: var(--verde-suave); color: var(--texto); font-weight: 700; }
+.idiomas svg { width: 22px; height: 15px; border-radius: 3px; display: block; }
+@media (max-width: 520px) { .idiomas { margin-left: auto; } }
+</style>
 </head>
 <body>
 
@@ -14,11 +21,16 @@
   <div class="ancho">
     <img src="icono.png" alt="">
     <a class="marca" href="./">SweepCloud</a>
+    <div class="idiomas" role="group" aria-label="Idioma / Language / Idioma">
+      <button type="button" data-l="es" aria-pressed="true" title="Español"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#74acdf" d="M0 0h24v16H0z"/><path fill="#fff" d="M0 5.3h24v5.4H0z"/><circle cx="12" cy="8" r="1.7" fill="#f6b40e"/></svg>ES</button>
+      <button type="button" data-l="en" aria-pressed="false" title="English"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#fff" d="M0 0h24v16H0z"/><path stroke="#b22234" stroke-width="1.6" d="M0 .8h24M0 4h24M0 7.2h24M0 10.4h24M0 13.6h24"/><path fill="#3c3b6e" d="M0 0h10.4v8H0z"/></svg>EN</button>
+      <button type="button" data-l="pt" aria-pressed="false" title="Português"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#009b3a" d="M0 0h24v16H0z"/><path fill="#fedf00" d="M12 2l9 6-9 6-9-6z"/><circle cx="12" cy="8" r="3.2" fill="#002776"/></svg>PT</button>
+    </div>
     <nav>
-      <a href="#descargar">Descargar</a>
-      <a href="#que-hace">Qué hace</a>
-      <a href="#tus-datos">Tus datos</a>
-      <a href="privacidad.html">Privacidad</a>
+      <a href="#descargar" data-t="nav_descargar">Descargar</a>
+      <a href="#que-hace" data-t="nav_que">Qué hace</a>
+      <a href="#tus-datos" data-t="nav_datos">Tus datos</a>
+      <a href="privacidad.html" data-t="nav_priv">Privacidad</a>
     </nav>
   </div>
 </header>
@@ -26,113 +38,270 @@
 <main class="ancho">
 
   <section class="hero">
-    <img src="icono.png" alt="Ícono de SweepCloud: una nube con una escoba">
+    <img src="icono.png" alt="Ícono de SweepCloud: una nube con una escoba" data-alt="icono">
     <h1>SweepCloud</h1>
-    <p>Hacé lugar en tu celular, en WhatsApp, en tu nube y en tu correo. La app sugiere qué borrar; la decisión siempre es tuya.</p>
-    <a class="boton grande bajar" href="https://github.com/crissouto/sweepcloud/releases/latest">Descargar para Android</a>
-    <p class="chico"><span class="version"></span>Gratis · Android 11 o más nuevo · <a href="#descargar">Cómo se instala</a></p>
+    <p data-t="hero_p">Hacé lugar en tu celular, en WhatsApp, en tu nube y en tu correo. La app sugiere qué borrar; la decisión siempre es tuya.</p>
+    <a class="boton grande bajar" href="https://github.com/crissouto/sweepcloud/releases/latest" data-t="bajar">Descargar para Android</a>
+    <p class="chico"><span class="version"></span><span data-t="hero_chico">Gratis · Android 11 o más nuevo · <a href="#descargar">Cómo se instala</a></span></p>
   </section>
 
   <section id="que-hace">
-    <h2>Qué hace</h2>
-    <p>SweepCloud es una app para Android. Revisa dónde se te va el espacio y te muestra, en simple, qué podrías borrar. Nunca borra por su cuenta.</p>
+    <h2 data-t="que_h2">Qué hace</h2>
+    <p data-t="que_p">SweepCloud es una app para Android. Revisa dónde se te va el espacio y te muestra, en simple, qué podrías borrar. Nunca borra por su cuenta.</p>
     <div class="grilla">
       <div class="caja">
-        <h3>📱 En el celular</h3>
-        <p>Fotos y archivos repetidos, fotos parecidas o movidas, videos pesados, capturas y descargas viejas.</p>
+        <h3 data-t="c1_h">📱 En el celular</h3>
+        <p data-t="c1_p">Fotos y archivos repetidos, fotos parecidas o movidas, videos pesados, capturas y descargas viejas. También podés achicar videos pesados sin borrarlos.</p>
       </div>
       <div class="caja">
-        <h3><svg class="marca" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> En WhatsApp</h3>
-        <p>Fotos, videos, audios, notas de voz y documentos que te mandaron, y si tu copia de WhatsApp entra en el espacio gratis de Google.</p>
+        <h3><svg class="marca" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> <span data-t="c2_h">En WhatsApp</span></h3>
+        <p data-t="c2_p">Fotos, videos, audios, notas de voz y documentos que te mandaron, y si tu copia de WhatsApp entra en el espacio gratis de Google.</p>
       </div>
       <div class="caja">
-        <h3>⚡ Optimizar el celular</h3>
-        <p>La caché de las apps (archivos temporales que se vuelven a crear solos) y las apps que no abrís hace más de 3 meses, con lo que ocupa cada una.</p>
+        <h3 data-t="c3_h">⚡ Optimizar el celular</h3>
+        <p data-t="c3_p">La caché de las apps (archivos temporales que se vuelven a crear solos) y las apps que no abrís hace más de 3 meses, con lo que ocupa cada una.</p>
       </div>
       <div class="caja">
-        <h3>☁️ En la nube</h3>
-        <p>Google Drive y OneDrive: archivos repetidos, videos y los archivos que más lugar ocupan.</p>
+        <h3 data-t="c4_h">☁️ En la nube</h3>
+        <p data-t="c4_p">Google Drive y OneDrive: archivos repetidos, videos y los archivos que más lugar ocupan.</p>
       </div>
       <div class="caja">
-        <h3>✉️ En el correo</h3>
-        <p>Gmail y Outlook: publicidad agrupada por remitente, correos con adjuntos pesados, y cuánto hay en la papelera y en spam.</p>
+        <h3 data-t="c5_h">✉️ En el correo</h3>
+        <p data-t="c5_p">Gmail y Outlook: publicidad agrupada por remitente, correos con adjuntos pesados, y cuánto hay en la papelera y en spam.</p>
       </div>
     </div>
     <div class="aviso">
-      <p><strong>Nada se borra de una.</strong> Lo que elegís va primero a una papelera: la de la app, la de Drive, la de OneDrive o la de tu correo. Desde ahí lo podés recuperar. Borrar la caché o desinstalar una app lo confirmás vos en la ventana de Android.</p>
+      <p data-t="aviso"><strong>Nada se borra de una.</strong> Lo que elegís va primero a una papelera: la de la app, la de Drive, la de OneDrive o la de tu correo. Desde ahí lo podés recuperar. Borrar la caché o desinstalar una app lo confirmás vos en la ventana de Android.</p>
     </div>
   </section>
 
   <section id="tus-datos">
-    <h2>Qué hace con tus datos</h2>
+    <h2 data-t="datos_h2">Qué hace con tus datos</h2>
     <ul>
-      <li><strong>Todo pasa en tu celular.</strong> SweepCloud no tiene servidores: tu teléfono habla directo con Google y con Microsoft.</li>
-      <li><strong>No vemos tus archivos ni tus correos.</strong> Nadie más que vos tiene acceso a lo que muestra la app.</li>
-      <li><strong>No hay publicidad ni seguimiento.</strong> No vendemos ni compartimos datos con nadie.</li>
-      <li><strong>Tu contraseña nunca pasa por la app.</strong> La cuenta se elige en la ventana de Google o en la página de Microsoft.</li>
+      <li data-t="d1"><strong>Todo pasa en tu celular.</strong> SweepCloud no tiene servidores: tu teléfono habla directo con Google y con Microsoft.</li>
+      <li data-t="d2"><strong>No vemos tus archivos ni tus correos.</strong> Nadie más que vos tiene acceso a lo que muestra la app.</li>
+      <li data-t="d3"><strong>No hay publicidad ni seguimiento.</strong> No vendemos ni compartimos datos con nadie.</li>
+      <li data-t="d4"><strong>Tu contraseña nunca pasa por la app.</strong> La cuenta se elige en la ventana de Google o en la página de Microsoft.</li>
     </ul>
 
-    <h3>Para qué pide acceso a tu cuenta de Google</h3>
+    <h3 data-t="datos_h3">Para qué pide acceso a tu cuenta de Google</h3>
     <div class="tabla">
       <table>
-        <tr><th>Acceso</th><th>Para qué lo usa</th></tr>
+        <tr><th data-t="th1">Acceso</th><th data-t="th2">Para qué lo usa</th></tr>
         <tr>
           <td><strong>Google Drive</strong></td>
-          <td>Ver la lista de tus archivos (nombre, tipo, tamaño y fecha) para encontrar repetidos, videos y archivos pesados, y mandar a la papelera de Drive los que vos elijas, o sacarlos de ahí si te arrepentís.</td>
+          <td data-t="td_drive">Ver la lista de tus archivos (nombre, tipo, tamaño y fecha) para encontrar repetidos, videos y archivos pesados, y mandar a la papelera de Drive los que vos elijas, o sacarlos de ahí si te arrepentís.</td>
         </tr>
         <tr>
           <td><strong>Gmail</strong></td>
-          <td>Ver de quién es cada correo, su asunto y cuánto pesa, para agrupar la publicidad y encontrar los correos pesados, y mandar a la papelera de Gmail los que vos elijas, o sacarlos de ahí. No lee el texto de tus correos y no envía correos.</td>
+          <td data-t="td_gmail">Ver de quién es cada correo, su asunto y cuánto pesa, para agrupar la publicidad y encontrar los correos pesados, y mandar a la papelera de Gmail los que vos elijas, o sacarlos de ahí. No lee el texto de tus correos y no envía correos.</td>
         </tr>
       </table>
     </div>
-    <p>El detalle completo está en la <a href="privacidad.html">Política de Privacidad</a>.</p>
-    <a class="boton" href="privacidad.html">Leer la Política de Privacidad</a>
+    <p data-t="datos_p">El detalle completo está en la <a href="privacidad.html">Política de Privacidad</a>.</p>
+    <a class="boton" href="privacidad.html" data-t="datos_boton">Leer la Política de Privacidad</a>
   </section>
 
   <section id="descargar">
-    <h2>Descargar e instalar</h2>
-    <p>SweepCloud es un proyecto personal y gratuito. Todavía no está en Google Play: se instala con un archivo que se descarga desde acá. Funciona en Android 11 o más nuevo.</p>
+    <h2 data-t="desc_h2">Descargar e instalar</h2>
+    <p data-t="desc_p">SweepCloud es un proyecto personal y gratuito. Todavía no está en Google Play: se instala con un archivo que se descarga desde acá. Funciona en Android 11 o más nuevo.</p>
     <div class="descarga">
       <div>
         <ol class="pasos">
-          <li><strong>Desde el celular, tocá «Descargar».</strong> Si el navegador avisa que el archivo puede ser dañino, elegí «Descargar de todos modos»: el aviso aparece porque no viene de Google Play.</li>
-          <li><strong>Cuando termine, tocá «Abrir».</strong> Si no lo ves, el archivo queda en la carpeta Descargas del celular.</li>
-          <li><strong>La primera vez, Android pide permiso.</strong> Tocá «Configuración», activá «Permitir desde esta fuente» y volvé atrás.</li>
-          <li><strong>Tocá «Instalar».</strong> Listo: SweepCloud queda con las demás apps.</li>
+          <li data-t="paso1"><strong>Desde el celular, tocá «Descargar».</strong> Si el navegador avisa que el archivo puede ser dañino, elegí «Descargar de todos modos»: el aviso aparece porque no viene de Google Play.</li>
+          <li data-t="paso2"><strong>Cuando termine, tocá «Abrir».</strong> Si no lo ves, el archivo queda en la carpeta Descargas del celular.</li>
+          <li data-t="paso3"><strong>La primera vez, Android pide permiso.</strong> Tocá «Configuración», activá «Permitir desde esta fuente» y volvé atrás.</li>
+          <li data-t="paso4"><strong>Tocá «Instalar».</strong> Listo: SweepCloud queda con las demás apps.</li>
         </ol>
-        <a class="boton grande bajar" href="https://github.com/crissouto/sweepcloud/releases/latest">Descargar para Android</a>
-        <p class="chico"><span class="version"></span>Después, la app avisa sola cuando hay una versión nueva.</p>
+        <a class="boton grande bajar" href="https://github.com/crissouto/sweepcloud/releases/latest" data-t="bajar">Descargar para Android</a>
+        <p class="chico"><span class="version"></span><span data-t="desc_chico">Después, la app avisa sola cuando hay una versión nueva.</span></p>
       </div>
       <div class="qr">
-        <svg role="img" aria-label="Código QR que abre esta página en el celular" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#000" d="M2 2.5h7m4 0h4m1 0h6m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h7m3 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h2m1 0h5m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m3 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m1 0h2m2 0h1m2 0h4m-25 1h1m1 0h5m4 0h7m2 0h1m1 0h1m3 0h5m-31 1h2m1 0h1m3 0h1m2 0h2m4 0h1m2 0h5m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m-31 1h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m4 0h1m1 0h4m1 0h3m-31 1h2m2 0h1m1 0h2m2 0h1m7 0h2m2 0h1m1 0h1m2 0h3m-29 1h3m1 0h1m2 0h3m1 0h1m1 0h3m3 0h2m1 0h1m2 0h2m2 0h3m-33 1h8m1 0h3m2 0h1m4 0h1m1 0h2m2 0h3m1 0h1m1 0h1m-32 1h1m1 0h1m2 0h1m3 0h3m4 0h1m2 0h8m2 0h2m-27 1h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m1 0h1m4 0h4m1 0h2m2 0h7m2 0h2m1 0h4m-32 1h1m4 0h1m4 0h1m1 0h5m2 0h1m1 0h1m4 0h2m1 0h2m-30 1h1m4 0h2m1 0h3m1 0h1m1 0h7m1 0h8m-32 1h2m1 0h1m1 0h2m1 0h4m1 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1m-32 1h2m3 0h1m2 0h1m2 0h3m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h3m1 0h3m1 0h2m1 0h1m1 0h4m2 0h2m7 0h2m-32 1h1m3 0h2m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m3 0h2m2 0h3m-32 1h1m1 0h5m1 0h2m2 0h1m1 0h2m1 0h2m3 0h1m1 0h5m-21 1h3m1 0h3m1 0h1m1 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h4m2 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m3 0h1m1 0h1m3 0h6m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h6m4 0h1m2 0h1m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h7m2 0h1m4 0h1m1 0h4m1 0h1m-30 1h1m5 0h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h3m-31 1h7m1 0h1m2 0h1m5 0h1m5 0h2m2 0h1m1 0h1m1 0h1"/></svg>
-        <p><strong>¿Estás en la computadora?</strong> Apuntá la cámara del celular a este código y esta página se abre en el celular.</p>
+        <svg role="img" aria-label="Código QR que abre esta página en el celular" data-aria="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#000" d="M2 2.5h7m4 0h4m1 0h6m1 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m1 0h7m3 0h1m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h2m1 0h5m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m3 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m2 0h1m1 0h2m2 0h1m2 0h4m-25 1h1m1 0h5m4 0h7m2 0h1m1 0h1m3 0h5m-31 1h2m1 0h1m3 0h1m2 0h2m4 0h1m2 0h5m2 0h2m1 0h2m1 0h1m-32 1h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m-31 1h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m4 0h1m1 0h4m1 0h3m-31 1h2m2 0h1m1 0h2m2 0h1m7 0h2m2 0h1m1 0h1m2 0h3m-29 1h3m1 0h1m2 0h3m1 0h1m1 0h3m3 0h2m1 0h1m2 0h2m2 0h3m-33 1h8m1 0h3m2 0h1m4 0h1m1 0h2m2 0h3m1 0h1m1 0h1m-32 1h1m1 0h1m2 0h1m3 0h3m4 0h1m2 0h8m2 0h2m-27 1h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h1m-32 1h1m1 0h1m4 0h4m1 0h2m2 0h7m2 0h2m1 0h4m-32 1h1m4 0h1m4 0h1m1 0h5m2 0h1m1 0h1m4 0h2m1 0h2m-30 1h1m4 0h2m1 0h3m1 0h1m1 0h7m1 0h8m-32 1h2m1 0h1m1 0h2m1 0h4m1 0h2m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1m-32 1h2m3 0h1m2 0h1m2 0h3m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h3m1 0h3m1 0h2m1 0h1m1 0h4m2 0h2m7 0h2m-32 1h1m3 0h2m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1m3 0h2m2 0h3m-32 1h1m1 0h5m1 0h2m2 0h1m1 0h2m1 0h2m3 0h1m1 0h5m-21 1h3m1 0h3m1 0h1m1 0h4m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h4m2 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m3 0h1m1 0h1m3 0h6m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h6m4 0h1m2 0h1m2 0h2m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h7m2 0h1m4 0h1m1 0h4m1 0h1m-30 1h1m5 0h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m2 0h3m-31 1h7m1 0h1m2 0h1m5 0h1m5 0h2m2 0h1m1 0h1m1 0h1"/></svg>
+        <p data-t="qr_p"><strong>¿Estás en la computadora?</strong> Apuntá la cámara del celular a este código y esta página se abre en el celular.</p>
       </div>
     </div>
   </section>
 
   <section id="contacto">
-    <h2>Contacto</h2>
-    <p>Por dudas, pedidos o problemas con la app: <a href="mailto:electronicjpn@gmail.com">electronicjpn@gmail.com</a></p>
+    <h2 data-t="cont_h2">Contacto</h2>
+    <p><span data-t="cont_p">Por dudas, pedidos o problemas con la app:</span> <a href="mailto:electronicjpn@gmail.com">electronicjpn@gmail.com</a></p>
   </section>
 
 </main>
 
 <footer>
   <div class="ancho">
-    <a href="./">Inicio</a>
-    <a href="privacidad.html">Política de Privacidad</a>
-    <p>SweepCloud · app para Android</p>
-    <p>WhatsApp, Google Drive, Gmail, OneDrive y Outlook son marcas de sus dueños. SweepCloud es una app independiente: no está asociada a Meta, Google ni Microsoft.</p>
+    <a href="./" data-t="pie_inicio">Inicio</a>
+    <a href="privacidad.html" data-t="pie_priv">Política de Privacidad</a>
+    <p data-t="pie_app">SweepCloud · app para Android</p>
+    <p data-t="pie_marcas">WhatsApp, Google Drive, Gmail, OneDrive y Outlook son marcas de sus dueños. SweepCloud es una app independiente: no está asociada a Meta, Google ni Microsoft.</p>
   </div>
 </footer>
 
 <script>
+// Los textos en inglés y en portugués. El español es el que está escrito en la página.
+var T = { en: {
+ "titulo": "SweepCloud: free up space on your phone, your cloud and your email",
+ "descripcion": "SweepCloud is an Android app that helps you free up space on your phone, in WhatsApp, Google Drive, OneDrive, Gmail and Outlook. It suggests what to delete and you decide.",
+ "version": "Version",
+ "icono": "SweepCloud icon: a cloud with a broom",
+ "qr": "QR code that opens this page on your phone",
+ "nav_descargar": "Download",
+ "nav_que": "What it does",
+ "nav_datos": "Your data",
+ "nav_priv": "Privacy",
+ "hero_p": "Free up space on your phone, in WhatsApp, in your cloud and in your email. The app suggests what to delete; the decision is always yours.",
+ "bajar": "Download for Android",
+ "hero_chico": "Free · Android 11 or later · <a href=\"#descargar\">How to install</a>",
+ "que_h2": "What it does",
+ "que_p": "SweepCloud is an Android app. It checks where your space is going and shows you, in plain terms, what you could delete. It never deletes anything on its own.",
+ "c1_h": "📱 On your phone",
+ "c1_p": "Duplicate photos and files, similar or blurry photos, large videos, screenshots and old downloads. You can also shrink large videos without deleting them.",
+ "c2_h": "On WhatsApp",
+ "c2_p": "Photos, videos, audio, voice notes and documents you received, and whether your WhatsApp backup fits in Google's free storage.",
+ "c3_h": "⚡ Optimize your phone",
+ "c3_p": "App cache (temporary files that are created again automatically) and the apps you haven't opened in over 3 months, with the space each one takes up.",
+ "c4_h": "☁️ In the cloud",
+ "c4_p": "Google Drive and OneDrive: duplicate files, videos and the files that take up the most space.",
+ "c5_h": "✉️ In your email",
+ "c5_p": "Gmail and Outlook: promotional emails grouped by sender, emails with large attachments, and how much is in Trash and Spam.",
+ "aviso": "<strong>Nothing is deleted right away.</strong> What you choose goes to a trash first: the app's, Drive's, OneDrive's or your email's. You can restore it from there. Clearing the cache or uninstalling an app is confirmed by you in Android's own window.",
+ "datos_h2": "What it does with your data",
+ "d1": "<strong>Everything happens on your phone.</strong> SweepCloud has no servers: your phone talks directly to Google and Microsoft.",
+ "d2": "<strong>We don't see your files or your emails.</strong> No one but you has access to what the app shows.",
+ "d3": "<strong>No ads and no tracking.</strong> We don't sell or share data with anyone.",
+ "d4": "<strong>Your password never goes through the app.</strong> You choose the account in Google's window or on Microsoft's page.",
+ "datos_h3": "Why it asks for access to your Google account",
+ "th1": "Access",
+ "th2": "What it's used for",
+ "td_drive": "To see the list of your files (name, type, size and date) in order to find duplicates, videos and large files, and to move the ones you choose to the Drive trash, or take them out of it if you change your mind.",
+ "td_gmail": "To see who each email is from, its subject and its size, in order to group promotional emails and find the large ones, and to move the ones you choose to the Gmail trash, or take them out of it. It does not read the text of your emails and it does not send emails.",
+ "datos_p": "Full details are in the <a href=\"privacidad.html\">Privacy Policy</a>.",
+ "datos_boton": "Read the Privacy Policy",
+ "desc_h2": "Download and install",
+ "desc_p": "SweepCloud is a free personal project. It isn't on Google Play yet: it's installed from a file you download here. It works on Android 11 or later.",
+ "paso1": "<strong>On your phone, tap “Download”.</strong> If the browser warns that the file may be harmful, choose “Download anyway”: the warning appears because the file doesn't come from Google Play.",
+ "paso2": "<strong>When it finishes, tap “Open”.</strong> If you don't see it, the file is in your phone's Downloads folder.",
+ "paso3": "<strong>The first time, Android asks for permission.</strong> Tap “Settings”, turn on “Allow from this source” and go back.",
+ "paso4": "<strong>Tap “Install”.</strong> Done: SweepCloud is now with your other apps.",
+ "desc_chico": "After that, the app lets you know when there's a new version.",
+ "qr_p": "<strong>On a computer?</strong> Point your phone's camera at this code and this page opens on your phone.",
+ "cont_h2": "Contact",
+ "cont_p": "For questions, requests or problems with the app:",
+ "pie_inicio": "Home",
+ "pie_priv": "Privacy Policy",
+ "pie_app": "SweepCloud · Android app",
+ "pie_marcas": "WhatsApp, Google Drive, Gmail, OneDrive and Outlook are trademarks of their owners. SweepCloud is an independent app: it is not affiliated with Meta, Google or Microsoft."
+}, pt: {
+ "titulo": "SweepCloud: libere espaço no celular, na nuvem e no e-mail",
+ "descripcion": "O SweepCloud é um app para Android que ajuda a liberar espaço no celular, no WhatsApp, no Google Drive, no OneDrive, no Gmail e no Outlook. Ele sugere o que apagar e você decide.",
+ "version": "Versão",
+ "icono": "Ícone do SweepCloud: uma nuvem com uma vassoura",
+ "qr": "Código QR que abre esta página no celular",
+ "nav_descargar": "Baixar",
+ "nav_que": "O que faz",
+ "nav_datos": "Seus dados",
+ "nav_priv": "Privacidade",
+ "hero_p": "Libere espaço no celular, no WhatsApp, na nuvem e no e-mail. O app sugere o que apagar; a decisão é sempre sua.",
+ "bajar": "Baixar para Android",
+ "hero_chico": "Grátis · Android 11 ou mais recente · <a href=\"#descargar\">Como instalar</a>",
+ "que_h2": "O que ele faz",
+ "que_p": "O SweepCloud é um app para Android. Ele verifica para onde vai o seu espaço e mostra, de forma simples, o que você poderia apagar. Nunca apaga nada por conta própria.",
+ "c1_h": "📱 No celular",
+ "c1_p": "Fotos e arquivos duplicados, fotos parecidas ou tremidas, vídeos pesados, capturas de tela e downloads antigos. Também dá para reduzir vídeos pesados sem apagá-los.",
+ "c2_h": "No WhatsApp",
+ "c2_p": "Fotos, vídeos, áudios, mensagens de voz e documentos que você recebeu, e se o backup do WhatsApp cabe no espaço gratuito do Google.",
+ "c3_h": "⚡ Otimizar o celular",
+ "c3_p": "O cache dos apps (arquivos temporários que são criados de novo sozinhos) e os apps que você não abre há mais de 3 meses, com o espaço que cada um ocupa.",
+ "c4_h": "☁️ Na nuvem",
+ "c4_p": "Google Drive e OneDrive: arquivos duplicados, vídeos e os arquivos que mais ocupam espaço.",
+ "c5_h": "✉️ No e-mail",
+ "c5_p": "Gmail e Outlook: publicidade agrupada por remetente, e-mails com anexos pesados e quanto há na lixeira e no spam.",
+ "aviso": "<strong>Nada é apagado de imediato.</strong> O que você escolhe vai primeiro para uma lixeira: a do app, a do Drive, a do OneDrive ou a do seu e-mail. De lá você pode recuperar. Limpar o cache ou desinstalar um app é confirmado por você na janela do Android.",
+ "datos_h2": "O que ele faz com os seus dados",
+ "d1": "<strong>Tudo acontece no seu celular.</strong> O SweepCloud não tem servidores: o seu telefone fala direto com o Google e com a Microsoft.",
+ "d2": "<strong>Não vemos seus arquivos nem seus e-mails.</strong> Ninguém além de você tem acesso ao que o app mostra.",
+ "d3": "<strong>Sem publicidade e sem rastreamento.</strong> Não vendemos nem compartilhamos dados com ninguém.",
+ "d4": "<strong>Sua senha nunca passa pelo app.</strong> A conta é escolhida na janela do Google ou na página da Microsoft.",
+ "datos_h3": "Por que ele pede acesso à sua conta do Google",
+ "th1": "Acesso",
+ "th2": "Para que é usado",
+ "td_drive": "Ver a lista dos seus arquivos (nome, tipo, tamanho e data) para encontrar duplicados, vídeos e arquivos pesados, e enviar para a lixeira do Drive os que você escolher, ou tirá-los de lá se você se arrepender.",
+ "td_gmail": "Ver de quem é cada e-mail, o assunto e o tamanho, para agrupar a publicidade e encontrar os e-mails pesados, e enviar para a lixeira do Gmail os que você escolher, ou tirá-los de lá. Não lê o texto dos seus e-mails e não envia e-mails.",
+ "datos_p": "Os detalhes completos estão na <a href=\"privacidad.html\">Política de Privacidade</a> (em espanhol e em inglês).",
+ "datos_boton": "Ler a Política de Privacidade",
+ "desc_h2": "Baixar e instalar",
+ "desc_p": "O SweepCloud é um projeto pessoal e gratuito. Ainda não está no Google Play: é instalado com um arquivo baixado daqui. Funciona no Android 11 ou mais recente.",
+ "paso1": "<strong>No celular, toque em «Baixar».</strong> Se o navegador avisar que o arquivo pode ser perigoso, escolha «Baixar mesmo assim»: o aviso aparece porque o arquivo não vem do Google Play.",
+ "paso2": "<strong>Quando terminar, toque em «Abrir».</strong> Se não aparecer, o arquivo fica na pasta Downloads do celular.",
+ "paso3": "<strong>Na primeira vez, o Android pede permissão.</strong> Toque em «Configurações», ative «Permitir desta fonte» e volte.",
+ "paso4": "<strong>Toque em «Instalar».</strong> Pronto: o SweepCloud fica junto com os outros apps.",
+ "desc_chico": "Depois, o app avisa sozinho quando há uma versão nova.",
+ "qr_p": "<strong>Está no computador?</strong> Aponte a câmera do celular para este código e esta página abre no celular.",
+ "cont_h2": "Contato",
+ "cont_p": "Para dúvidas, pedidos ou problemas com o app:",
+ "pie_inicio": "Início",
+ "pie_priv": "Política de Privacidade",
+ "pie_app": "SweepCloud · app para Android",
+ "pie_marcas": "WhatsApp, Google Drive, Gmail, OneDrive e Outlook são marcas dos seus donos. O SweepCloud é um app independente: não está associado à Meta, ao Google nem à Microsoft."
+} };
+var IDIOMAS = ['es', 'en', 'pt'];
+var version = null;
+var idioma = 'es';
+
+// El idioma del navegador; si no es español, inglés ni portugués, inglés (igual que la app).
+function idiomaInicial() {
+  try {
+    var guardado = localStorage.getItem('sweepcloud_idioma');
+    if (IDIOMAS.indexOf(guardado) >= 0) return guardado;
+  } catch (e) {}
+  var del = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+  for (var i = 0; i < del.length; i++) {
+    var l = String(del[i]).slice(0, 2).toLowerCase();
+    if (IDIOMAS.indexOf(l) >= 0) return l;
+  }
+  return 'en';
+}
+
+// El español original de cada texto, para poder volver a él.
+var ES = { titulo: document.title, descripcion: document.querySelector('meta[name=description]').content, version: 'Versión' };
+document.querySelectorAll('[data-t]').forEach(function (e) { ES[e.getAttribute('data-t')] = e.innerHTML; });
+document.querySelectorAll('[data-alt]').forEach(function (e) { ES[e.getAttribute('data-alt')] = e.alt; });
+document.querySelectorAll('[data-aria]').forEach(function (e) { ES[e.getAttribute('data-aria')] = e.getAttribute('aria-label'); });
+
+function ponerVersion() {
+  var t = idioma === 'es' ? ES : T[idioma];
+  document.querySelectorAll('.version').forEach(function (e) { e.textContent = version ? t.version + ' ' + version + ' · ' : ''; });
+}
+
+function usar(l, recordar) {
+  idioma = l;
+  var t = l === 'es' ? ES : T[l];
+  document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+  document.title = t.titulo;
+  document.querySelector('meta[name=description]').content = t.descripcion;
+  document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t[e.getAttribute('data-t')]; });
+  document.querySelectorAll('[data-alt]').forEach(function (e) { e.alt = t[e.getAttribute('data-alt')]; });
+  document.querySelectorAll('[data-aria]').forEach(function (e) { e.setAttribute('aria-label', t[e.getAttribute('data-aria')]); });
+  // La Política de Privacidad está en español y en inglés: en inglés se abre en esa parte.
+  document.querySelectorAll('a[href^="privacidad.html"]').forEach(function (a) { a.setAttribute('href', l === 'en' ? 'privacidad.html#en' : 'privacidad.html'); });
+  document.querySelectorAll('.idiomas button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
+  ponerVersion();
+  if (recordar) { try { localStorage.setItem('sweepcloud_idioma', l); } catch (e) {} }
+}
+
+document.querySelectorAll('.idiomas button').forEach(function (b) {
+  b.addEventListener('click', function () { usar(b.getAttribute('data-l'), true); });
+});
+usar(idiomaInicial(), false);
+
 // El botón baja siempre la última versión: la dirección sale de version.json, el mismo archivo que usa la app.
 fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
   if (!/^https:\/\/github\.com\/crissouto\/sweepcloud\/releases\/download\//.test(v.apk)) return;
   document.querySelectorAll('a.bajar').forEach(function (a) { a.href = v.apk; });
-  document.querySelectorAll('.version').forEach(function (e) { e.textContent = 'Versión ' + v.versionName + ' · '; });
+  version = String(v.versionName);
+  ponerVersion();
 }).catch(function () {});
 </script>
 
