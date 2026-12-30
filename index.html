@@ -229,7 +229,7 @@ var T = { en: {
  "th2": "Para que é usado",
  "td_drive": "Ver a lista dos seus arquivos (nome, tipo, tamanho e data) para encontrar duplicados, vídeos e arquivos pesados, e enviar para a lixeira do Drive os que você escolher, ou tirá-los de lá se você se arrepender.",
  "td_gmail": "Ver de quem é cada e-mail, o assunto e o tamanho, para agrupar a publicidade e encontrar os e-mails pesados, e enviar para a lixeira do Gmail os que você escolher, ou tirá-los de lá. Não lê o texto dos seus e-mails e não envia e-mails.",
- "datos_p": "Os detalhes completos estão na <a href=\"privacidad.html\">Política de Privacidade</a> (em espanhol e em inglês).",
+ "datos_p": "Os detalhes completos estão na <a href=\"privacidad.html\">Política de Privacidade</a>.",
  "datos_boton": "Ler a Política de Privacidade",
  "desc_h2": "Baixar e instalar",
  "desc_p": "O SweepCloud é um projeto pessoal e gratuito. Ainda não está no Google Play: é instalado com um arquivo baixado daqui. Funciona no Android 11 ou mais recente.",
@@ -284,8 +284,8 @@ function usar(l, recordar) {
   document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t[e.getAttribute('data-t')]; });
   document.querySelectorAll('[data-alt]').forEach(function (e) { e.alt = t[e.getAttribute('data-alt')]; });
   document.querySelectorAll('[data-aria]').forEach(function (e) { e.setAttribute('aria-label', t[e.getAttribute('data-aria')]); });
-  // La Política de Privacidad está en español y en inglés: en inglés se abre en esa parte.
-  document.querySelectorAll('a[href^="privacidad.html"]').forEach(function (a) { a.setAttribute('href', l === 'en' ? 'privacidad.html#en' : 'privacidad.html'); });
+  // La Política de Privacidad está en los tres idiomas: se abre en la parte del idioma elegido.
+  document.querySelectorAll('a[href^="privacidad.html"]').forEach(function (a) { a.setAttribute('href', l === 'es' ? 'privacidad.html' : 'privacidad.html#' + l); });
   document.querySelectorAll('.idiomas button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
   ponerVersion();
   if (recordar) { try { localStorage.setItem('sweepcloud_idioma', l); } catch (e) {} }
