@@ -1,6 +1,6 @@
 {
-  "versionCode": 32,
-  "versionName": "0.11.15",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.11.15/SweepCloud-0.11.15.apk",
-  "notes": "Nuevo: Gmail, Outlook y OneDrive se analizan enteros, la app recuerda lo que ya analizó y el análisis sigue aunque cambies de pantalla o de app. Además es más rápida y «Optimizar» tiene su botón arriba en Celular."
+  "versionCode": 33,
+  "versionName": "0.12.0",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.12.0/SweepCloud-0.12.0.apk",
+  "notes": "Nuevo: la app dice qué está analizando y cuánto falta, buscador y filtros en la nube, el detalle de todo lo que liberaste y achicar videos pesados sin borrarlos (opcional)."
 }
