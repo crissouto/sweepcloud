@@ -1,6 +1,6 @@
 {
-  "versionCode": 36,
-  "versionName": "0.13.2",
-  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.13.2/SweepCloud-0.13.2.apk",
-  "notes": "«Apps que más crecieron» ahora dice contra qué fecha compara y deja elegir otra: ayer, hace una semana o la más vieja del mes."
+  "versionCode": 37,
+  "versionName": "0.13.3",
+  "apk": "https://github.com/crissouto/sweepcloud/releases/download/v0.13.3/SweepCloud-0.13.3.apk",
+  "notes": "Corregido: al abrir la app ya no pasa un instante la pantalla de bienvenida. Abre directo en el Inicio."
 }
